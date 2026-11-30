@@ -3,6 +3,15 @@
 </style></head><body>
 <title>Shadow</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Manrope:wght@400;700&display=swap">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shadowniko1.github.io/">
+<meta property="og:title" content="Shadow">
+<meta property="og:description" content="A real shadow irl">
+<meta property="og:image" content="https://shadowniko1.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e0142c">
 <style>
 :root{--bg:#070102;--fg:#fff;--dim:#e6d6d8;--glow:#e0142c;color-scheme:dark}
 *{box-sizing:border-box}
@@ -119,7 +128,7 @@ document.querySelectorAll('#dots a').forEach((d,i)=>i===cur?d.setAttribute('aria
 set(false);document.activeElement.blur();bg.hidden=vol.hidden=!cur;if(cur)play();else v.pause()}
 snd.onclick=()=>{off=!v.muted;play()};
 level.oninput=()=>{v.volume=level.value/100;level.style.setProperty('--p',level.value+'%');off=!v.volume;play()};
-// browsers only allow sound after a click, tap or key press
+
 ['pointerup','keydown'].forEach(t=>addEventListener(t,e=>{if(cur&&!off&&v.muted&&!vol.contains(e.target))play()}));
 function go(d){const n=cur+d;if(n<0||n>2)return false;location.hash=ids[n];return true}
 const edge=d=>{const p=document.getElementById('p-'+ids[cur]);return d>0?p.scrollTop+p.clientHeight>=p.scrollHeight-2:p.scrollTop<=0};
@@ -131,7 +140,7 @@ addEventListener('touchstart',e=>{y=e.touches[0].clientY;top0=edge(-1);bot=edge(
 addEventListener('touchend',e=>{const dy=y-e.changedTouches[0].clientY;if(Math.abs(dy)>50&&(dy>0?bot:top0))go(Math.sign(dy))},{passive:true});
 addEventListener('keydown',e=>{if(e.target===level)return;const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(d&&edge(d)){e.preventDefault();go(d)}});
 addEventListener('hashchange',show);show();
-// loading screen: waits for the whole video, images and fonts
+
 const load=document.getElementById('load'),bar=document.getElementById('bar');
 let vp=0,rest=0,finished=false;
 const paint=()=>bar.style.width=(vp*80+rest*20)+'%';
@@ -144,14 +153,14 @@ async function video(){
  catch(e){await stream()}
  vp=1;paint()}
 const page=Promise.all([new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true})),document.fonts.ready]).then(()=>{rest=1;paint()});
-// browsers only allow sound after a click, so the loading screen ends with one
+
 const enter=()=>{load.classList.add('done');removeEventListener('keydown',enter);load.onclick=null;
  if(cur)play();else if(v.getAttribute('src')){v.muted=off;v.play().then(()=>{if(!cur)v.pause()}).catch(()=>{})}};
 const finish=()=>{if(finished)return;finished=true;bar.style.width='100%';
  const b=document.createElement('button');b.id='go';b.textContent='> click to enter';load.append(b);b.focus();load.onclick=enter;addEventListener('keydown',enter)};
 Promise.all([video(),page]).then(finish);
-setTimeout(finish,45000); // never stay stuck
-// restart the loop if playback stops moving for about a second
+setTimeout(finish,45000);
+
 let seen=-1,stuck=0;
 setInterval(()=>{if(!cur||document.hidden||(v.paused&&!v.ended)){stuck=0;return}
  stuck=v.currentTime===seen?stuck+1:0;seen=v.currentTime;
@@ -160,12 +169,12 @@ setInterval(()=>{if(!cur||document.hidden||(v.paused&&!v.ended)){stuck=0;return}
 <div id="visits" title="Visits"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="count">–</span></div>
 <style>#visits{position:fixed;z-index:6;right:16px;bottom:12px;display:flex;gap:7px;align-items:center;font:700 13px Manrope,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}</style>
 <script>
-// counts each browser tab once; reloads only read the number
+
 (()=>{let seen=false;try{seen=!!sessionStorage.getItem('counted')}catch(e){}
 fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/shadowniko1-portfolio/visits').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{document.getElementById('count').textContent=d.value.toLocaleString('en');try{sessionStorage.setItem('counted','1')}catch(e){}}).catch(()=>{})})();
 </script>
 <script>
-// the about page is read from about.md (browsers only allow this on a web server)
+
 fetch('about.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
  const html=t.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(b=>b&&!/^#+$/.test(b)).map(b=>{
   b=b.replace(/\[(<img[^>]*>)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
