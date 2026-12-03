@@ -145,9 +145,9 @@ const load=document.getElementById('load'),bar=document.getElementById('bar');
 let vp=0,rest=0,finished=false;
 const paint=()=>bar.style.width=(vp*80+rest*20)+'%';
 const use=u=>{v.src=u;if(cur)play()};
-const stream=()=>new Promise(res=>{v.addEventListener('canplaythrough',res,{once:true});v.addEventListener('error',res,{once:true});use('page2.mp4');v.load()});
+const stream=()=>new Promise(res=>{v.addEventListener('canplaythrough',res,{once:true});v.addEventListener('error',res,{once:true});use('snow-edit.mp4');v.load()});
 async function video(){
- try{const r=await fetch('page2.mp4');if(!r.ok)throw 0;const total=+r.headers.get('content-length')||2268979,rd=r.body.getReader(),parts=[];let got=0;
+ try{const r=await fetch('snow-edit.mp4');if(!r.ok)throw 0;const total=+r.headers.get('content-length')||2268979,rd=r.body.getReader(),parts=[];let got=0;
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;vp=Math.min(got/total,1);paint()}
   use(URL.createObjectURL(new Blob(parts,{type:'video/mp4'})))}
  catch(e){await stream()}
