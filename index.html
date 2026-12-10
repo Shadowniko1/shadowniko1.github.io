@@ -1,191 +1,946 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.emb iframe.media{width:100%;border:0;padding:0}
-@font-face{font-family:'JBM Nerd';src:url('JetBrainsMonoNerdFont-Regular.ttf');font-weight:400}
-@font-face{font-family:'JBM Nerd';src:url('JetBrainsMonoNerdFont-Bold.ttf');font-weight:700}
-</style></head><body>
-<title>Shadow</title>
-<link rel="stylesheet" href="'JBM Nerd',monospace>
-<link rel="icon" type="image/png" href="https://github.com/Shadowniko1/shadowniko1.github.io/blob/main/favicon.png?raw=true">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shadow</title>
 
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://shadowniko1.github.io/">
-<meta property="og:title" content="Shadow">
-<meta property="og:description" content="Welcome to my website...">
-<meta property="og:image" content="https://shadowniko1.github.io/snow.gif">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e0142c">
-<style>
-:root{--bg:#070102;--fg:#fff;--dim:#e6d6d8;--glow:#e0142c;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 70% 40%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 60%)}
-a{color:inherit;text-decoration:none}
-.w{max-width:1200px;width:100%;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{position:absolute;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding-block:18px}
-header svg{width:54px;height:54px;transition:transform .8s}header a:hover svg{transform:rotate(120deg)}
-#nav{justify-self:start}
-#m{background:none;border:0;color:inherit;font:700 13px Manrope,sans-serif;letter-spacing:.14em;padding:12px 0;cursor:pointer}
-#menu{display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s}
-#nav:hover #menu,#nav:focus-within #menu,#nav.open #menu{opacity:1;visibility:visible;transform:none}
-#menu a{font:800 32px/1.3 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;transition:.25s}
-#menu a:hover{color:var(--glow);padding-left:12px}
-.page{min-height:100vh;padding-block:110px 48px;animation:in .6s ease}
-@keyframes in{from{opacity:0;transform:translateY(24px)}}
-h1,h2,.big{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0}
-.hero{position:relative;min-height:calc(100vh - 160px);display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(80px,19vw,230px);position:relative}.hero p{font-size:clamp(18px,3vw,28px);margin:8px 0;position:relative;letter-spacing:.08em}
-#big{position:absolute;width:min(640px,100%);aspect-ratio:1;right:0;top:50%;margin-top:max(-320px,-50vw);animation:spin 80s linear infinite;opacity:.65}
-@keyframes spin{to{transform:rotate(360deg)}}
-.big{font-size:clamp(52px,11vw,140px);padding-block:12vh;transition:color .3s,transform .3s}
-.big:hover{color:var(--glow);transform:translateX(16px)}
-h2{font-size:clamp(48px,8vw,96px);margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{display:block;min-height:190px;padding:22px;border:1px solid #ffffff22;border-radius:6px;background:#ffffff08;transition:transform .3s,border-color .3s}
-.card:hover,.card:focus-visible{transform:translateY(-8px);border-color:var(--glow)}
-.card b{display:block;font:800 30px 'Big Shoulders Display',Impact,sans-serif}.card small{color:var(--dim);overflow-wrap:anywhere}
-.more{display:block;margin-top:16px;transition:.3s}
-@media(hover:hover){.more{opacity:0;transform:translateY(10px)}.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}}
-.md{max-width:760px;margin:auto;border:1px solid #ffffff22;border-radius:8px;background:#140507}
-.md header2,.bar{display:block;padding:10px 18px;border-bottom:1px solid #ffffff22;font:13px monospace;color:var(--dim)}
-.md div{padding:24px;display:flow-root}.md img{float:right;height:180px;margin:0 0 12px 16px}
-.md h3{font-size:28px;margin:0 0 20px;border-bottom:1px solid #ffffff22}
-@media(max-width:520px){.md img{float:none;display:block;margin:0 auto 16px}}
-.r{transition:opacity .8s,transform .8s}.r.off{opacity:0;transform:translateY(60px)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#p-links{display:flex;flex-direction:column;justify-content:flex-end}
-#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-#shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(#07010233,#070102e6)}
-#p-links[hidden]{display:none}
-html,body{height:100%;overflow:hidden}
-.page{height:100vh;height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;padding-block:100px 32px;padding-right:44px}
-.page>*{flex-shrink:0}
-#p-links{display:flex;justify-content:flex-start}#p-links>h2:first-of-type{margin-top:auto!important}
-#p-links h2{font-size:clamp(34px,5vw,56px);margin:0 0 12px!important}#p-links .grid{margin-bottom:20px;gap:12px}#p-links .card{min-height:0;padding:14px 18px}
-#p-home .hero{flex:1 0 auto;min-height:0}#p-home .big{display:inline-block;font-size:clamp(30px,5vw,64px);padding:0;margin-right:28px;animation:in .8s both}
-#tags .big:nth-child(2){animation-delay:.2s}#tags .big:nth-child(3){animation-delay:.4s}
-.md{width:100%;margin-block:auto}#p-about>.grid{width:100%}#p-about .card{min-height:0}
-#dots{position:fixed;z-index:6;right:calc(12px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;width:30px;border:1px solid #ffffff33;border-radius:20px;background:#0006}
-#dots a{display:grid;place-items:center;width:28px;height:30px;transition:height .3s}
-#dots a::after{content:"";width:6px;height:6px;border-radius:4px;background:#fff6;transition:.3s}
-#dots a[aria-current]{height:42px}#dots a[aria-current]::after{width:4px;height:30px;background:#fff}
-#snd{position:fixed;z-index:6;top:20px;right:16px;background:#0008;color:#fff;border:1px solid #fff5;border-radius:20px;padding:7px 14px;cursor:pointer;font:700 12px Manrope,sans-serif}
-main.w{position:relative;height:100%;overflow:hidden}
-.page{position:absolute;top:0;bottom:0;left:16px;right:0;animation:none;scroll-behavior:smooth;transition:transform .45s cubic-bezier(.4,0,.2,1),visibility .45s}
-#snd{background:none;border:0;border-radius:4px;padding:8px;line-height:0;filter:drop-shadow(0 1px 4px #000)}
-#vol{position:fixed;z-index:6;top:16px;right:16px;display:flex;flex-direction:row;align-items:center;border:1px solid transparent;border-radius:14px;padding:4px;transition:.3s}
-#snd{position:static}
-#level{-webkit-appearance:none;appearance:none;width:0;opacity:0;margin:0;height:8px;border-radius:4px;cursor:pointer;background:linear-gradient(90deg,#fff var(--p,100%),#ffffff33 var(--p,100%));transition:.3s}
-#level::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:8px;background:#fff}#level::-moz-range-thumb{width:2px;height:8px;border:0;background:#fff}
-#vol:hover,#vol:focus-within{background:#0c0a0ae6;border-color:#ffffff22}
-#vol:hover #level,#vol:focus-within #level{width:110px;opacity:1;margin:0 14px 0 6px}
-#p-links .emb{display:flex;flex-direction:column;gap:6px;border-left:4px solid;background:#12090bd9}.emb:hover{border-color:var(--glow)}.emb b{font-size:26px}.emb small:last-child{margin-top:auto}
-#more{align-self:center;margin-top:20px;font:700 14px monospace;letter-spacing:.12em;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px);opacity:.5}}
-.card img{display:block;max-width:100%;max-height:130px;margin-top:10px;border-radius:6px}
-.emb .media{position:relative;display:grid;place-items:center;flex:none;height:260px;margin-top:auto;border-radius:6px;overflow:hidden;background:#ffffff0d}
-.emb .media i{font:800 26px 'Big Shoulders Display',Impact,sans-serif;opacity:.5}
-.card.emb .media img{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover}
-.emb iframe.media{width:100%;border:0;padding:0}
-#p-links .emb.inv{background:linear-gradient(#000c,#0004 55%,#000c),url("tree.gif") center/cover;text-shadow:0 1px 4px #000;min-height:230px}
-.inv em{margin-top:auto;align-self:stretch;text-align:center;padding:9px;border-radius:6px;background:#5865f2;font-style:normal;font-weight:700;text-shadow:none}
-</style>
-<div id="load" role="status" aria-label="Loading"><img src="logo.png" alt=""><div><i id="bar"></i></div></div>
-<style>
-#load{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#070102;transition:opacity .5s,visibility .5s}
-#load.done{opacity:0;visibility:hidden}
-#load img{width:140px;height:140px;animation:spin 3s linear infinite}
-#load div{width:200px;height:3px;background:#ffffff26}#bar{display:block;width:0;height:100%;background:#fff;transition:width .3s}
-#logo{width:60px;height:60px;transition:transform .8s}header a:hover #logo{transform:rotate(120deg)}
-</style>
-<style>#load{cursor:pointer}#go{background:none;border:0;color:#fff;font:700 14px monospace;letter-spacing:.12em;cursor:pointer}</style>
-<div id="bg" hidden><video id="bgv" loop playsinline preload="auto" aria-hidden="true"></video><div id="shade"></div></div>
-<div id="vol" hidden><button id="snd"></button><input id="level" type="range" min="0" max="100" value="100" aria-label="Volume"></div>
-<nav id="dots" aria-label="Pages"><a href="#home" aria-label="Home"></a><a href="#links" aria-label="Links"></a><a href="#about" aria-label="About me"></a></nav>
-<header class="w"><div id="nav"><button id="m" aria-expanded="false">☰ MENU</button><nav id="menu"><a href="#home">Home</a><a href="#links">Links</a><a href="#about">About me</a></nav></div><a href="#home" aria-label="Home"><img id="logo" src="logo.png" alt="Shadow logo"></a><div></div></header>
-<main class="w">
-<section class="page" id="p-home"><div class="hero"><img id="big" src="logo.png" alt=""><h1>Shadow</h1><p>My portfolio...</p></div><a id="more" href="#links">&gt; scroll for more</a></section>
-<section class="page" id="p-links" hidden><h2>Links</h2><div class="grid">
-<a class="card emb r" style="border-left-color:#a3000a" href="https://hoodri.ch/_" target="_blank" rel="noopener"><small>hoodri.ch</small><b>Christmas is coming!!!</b><span>welp im shadow...</span><small>hoodri.ch/_ ↗</small><span class="media"><i>hoodri.ch</i><img src="https://img.hoodri.ch/u/shadow/embed/5641.gif" alt="" onerror="this.remove()"></span></a><a class="card emb r" style="border-left-color:#fff" href="https://github.com/Shadowniko1" target="_blank" rel="noopener"><small>GitHub</small><b>Shadowniko1</b><span>Home of terminal-dots and pfps.</span><small>github.com/Shadowniko1 ↗</small><span class="media"><i>GitHub</i><img src="https://github.com/Shadowniko1.png?size=600" alt="" onerror="this.remove()"></span></a><a class="card emb inv r" style="border-left-color:#5865f2" href="https://discord.gg/htvkytAzGU" target="_blank" rel="noopener"><small>Discord server</small><b>Shadow Army</b><span>All are shadows here.</span></a></div><h2 style="margin-top:80px">Repos</h2><div class="grid">
-<a class="card r" href="https://github.com/Shadowniko1/terminal-dots" target="_blank" rel="noopener"><b>terminal-dots</b><small>github.com/Shadowniko1/terminal-dots</small><span class="more">Dot animations made in Python, in your terminal ↗</span><img src="https://opengraph.githubassets.com/1/Shadowniko1/terminal-dots" alt="" loading="lazy" onerror="this.remove()"></a><a class="card r" href="https://github.com/Shadowniko1/pfps" target="_blank" rel="noopener"><b>pfps</b><small>github.com/Shadowniko1/pfps</small><span class="more">My personal collection of pfps, most are from Pinterest ↗</span><img src="https://opengraph.githubassets.com/1/Shadowniko1/pfps" alt="" loading="lazy" onerror="this.remove()"></a>
-</div></section>
-<section class="page" id="p-about" hidden><div class="md r"><span class="bar" id="mdbar">about.md not loaded, showing built-in copy</span><div id="mdbody">
-<h3>Hey there, I'm shadow</h3><a href="https://github.com/Shadowniko1/pfps" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/Shadowniko1/pfps/main/storage/Snow.gif" alt="Shadow's profile GIF"></a>
-<p>Just a guy with many secrets and problems.. (trying to hide that)<br>music sometimes saves me from the sadness.<br><br>I have a server, a bot and a pfps collection..</p></div></div></section>
-</main>
-<script>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Shadowniko1/shadowniko1.github.io/main/favicon.png">
+  <link rel="shortcut icon" href="favicon.png">
 
-const nav=document.getElementById('nav'),m=document.getElementById('m');
-const set=o=>{nav.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
-m.onclick=()=>set(!nav.classList.contains('open'));
-const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'0px 0px -5% 0px'});
-document.querySelectorAll('.r').forEach(e=>io.observe(e));
-const ids=['home','links','about'],bg=document.getElementById('bg'),v=document.getElementById('bgv'),snd=document.getElementById('snd'),vol=document.getElementById('vol'),level=document.getElementById('level');
-let cur=0,off=false;
-const label=()=>{snd.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');snd.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="'+(v.muted?'M16 9l6 6M22 9l-6 6':'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13')+'"/></svg>'};
-function play(){if(!v.getAttribute("src"))return;v.muted=off;v.play().then(label).catch(()=>{v.muted=true;v.play().catch(()=>{});label()})}
-function show(){const h=location.hash.slice(1),id=ids.includes(h)?h:'home';cur=ids.indexOf(id);
-document.querySelectorAll('.page').forEach(p=>{const k=ids.indexOf(p.id.slice(2));p.hidden=false;p.inert=k!==cur;p.style.transform=`translateY(${(k-cur)*100}%)`;p.style.visibility=k===cur?"visible":"hidden";if(k===cur)p.scrollTop=0});
-document.querySelectorAll('#dots a').forEach((d,i)=>i===cur?d.setAttribute('aria-current','page'):d.removeAttribute('aria-current'));
-set(false);document.activeElement.blur();bg.hidden=vol.hidden=!cur;if(cur)play();else v.pause()}
-snd.onclick=()=>{off=!v.muted;play()};
-level.oninput=()=>{v.volume=level.value/100;level.style.setProperty('--p',level.value+'%');off=!v.volume;play()};
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shadowniko1.github.io/">
+  <meta property="og:title" content="Shadow">
+  <meta property="og:description" content="Welcome to my website...">
+  <meta property="og:image" content="https://shadowniko1.github.io/snow.gif">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e0142c">
 
-['pointerup','keydown'].forEach(t=>addEventListener(t,e=>{if(cur&&!off&&v.muted&&!vol.contains(e.target))play()}));
-function go(d){const n=cur+d;if(n<0||n>2)return false;location.hash=ids[n];return true}
-const edge=d=>{const p=document.getElementById('p-'+ids[cur]);return d>0?p.scrollTop+p.clientHeight>=p.scrollHeight-2:p.scrollTop<=0};
-let last=0,lock=false;
-addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<4)return;const now=Date.now(),quiet=now-last>200;last=now;if(quiet)lock=false;
-const d=Math.sign(e.deltaY);if(lock){e.preventDefault();return}if(edge(d)){e.preventDefault();lock=go(d)}},{passive:false});
-let y=null,top0=false,bot=false;
-addEventListener('touchstart',e=>{y=e.touches[0].clientY;top0=edge(-1);bot=edge(1)},{passive:true});
-addEventListener('touchend',e=>{const dy=y-e.changedTouches[0].clientY;if(Math.abs(dy)>50&&(dy>0?bot:top0))go(Math.sign(dy))},{passive:true});
-addEventListener('keydown',e=>{if(e.target===level)return;const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(d&&edge(d)){e.preventDefault();go(d)}});
-addEventListener('hashchange',show);show();
+  <style>
+    @font-face {
+      font-family: 'JBM Nerd';
+      src: url('JetBrainsMonoNerdFont-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JBM Nerd';
+      src: url('JetBrainsMonoNerdFont-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
 
-const load=document.getElementById('load'),bar=document.getElementById('bar');
-let vp=0,rest=0,finished=false;
-const paint=()=>bar.style.width=(vp*80+rest*20)+'%';
-const use=u=>{v.src=u;if(cur)play()};
-const stream=()=>new Promise(res=>{v.addEventListener('canplaythrough',res,{once:true});v.addEventListener('error',res,{once:true});use('snow-edit.mp4');v.load()});
-async function video(){
- try{const r=await fetch('snow-edit.mp4');if(!r.ok)throw 0;const total=+r.headers.get('content-length')||2268979,rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;vp=Math.min(got/total,1);paint()}
-  use(URL.createObjectURL(new Blob(parts,{type:'video/mp4'})))}
- catch(e){await stream()}
- vp=1;paint()}
-const page=Promise.all([new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true})),document.fonts.ready]).then(()=>{rest=1;paint()});
+    :root {
+      --bg: #070102;
+      --fg: #fff;
+      --dim: #e6d6d8;
+      --glow: #e0142c;
+      --panel: #120608cc;
+      --line: #ffffff24;
+      color-scheme: dark;
+    }
 
-const enter=()=>{load.classList.add('done');removeEventListener('keydown',enter);load.onclick=null;
- if(cur)play();else if(v.getAttribute('src')){v.muted=off;v.play().then(()=>{if(!cur)v.pause()}).catch(()=>{})}};
-const finish=()=>{if(finished)return;finished=true;bar.style.width='100%';
- const b=document.createElement('button');b.id='go';b.textContent='> Welcome';load.append(b);b.focus();load.onclick=enter;addEventListener('keydown',enter)};
-Promise.all([video(),page]).then(finish);
-setTimeout(finish,45000);
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.6 'JBM Nerd', Manrope, system-ui, -apple-system, sans-serif;
+    }
 
-let seen=-1,stuck=0;
-setInterval(()=>{if(!cur||document.hidden||(v.paused&&!v.ended)){stuck=0;return}
- stuck=v.currentTime===seen?stuck+1:0;seen=v.currentTime;
- if(v.ended||stuck>=2){stuck=0;v.currentTime=0;v.play().catch(()=>{})}},500);
-</script>
-<div id="visits" title="Visits"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="count">–</span></div>
-<style>#visits{position:fixed;z-index:6;right:16px;bottom:12px;display:flex;gap:7px;align-items:center;font:700 13px Manrope,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}</style>
-<script>
+    img { max-width: 100%; }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-decoration: none; }
 
-(()=>{let seen=false;try{seen=!!sessionStorage.getItem('counted')}catch(e){}
-fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/shadowniko1-portfolio/visits').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{document.getElementById('count').textContent=d.value.toLocaleString('en');try{sessionStorage.setItem('counted','1')}catch(e){}}).catch(()=>{})})();
-</script>
-<script>
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 75% 30%, color-mix(in srgb, var(--glow) 28%, transparent), transparent 58%),
+        repeating-linear-gradient(to bottom, transparent 0 3px, #00000024 3px 4px);
+    }
 
-fetch('about.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
- const html=t.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(b=>b&&!/^#+$/.test(b)).map(b=>{
-  b=b.replace(/\[(<img[^>]*>)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
-     .replace(/(^|[^!])\[([^\]<]+)\]\(([^)]+)\)/g,'$1<a href="$3" target="_blank" rel="noopener">$2</a>')
-     .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
-  const h=b.match(/^(#{1,6})\s+(.*)$/);
-  if(h)return '<h3>'+h[2]+'</h3>';
-  if(/^<h[1-6]/i.test(b))return b.replace(/<(\/?)h[1-6]/gi,'<$1h3');
-  return b.startsWith('<')?b:'<p>'+b+'</p>'}).join('');
- document.getElementById('mdbody').innerHTML=html;
- document.getElementById('mdbar').textContent='about.md'}).catch(()=>{});
-</script>
-</body></html>
+    #bgv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    #shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, #07010255 0%, #070102b8 55%, #070102f0 100%);
+    }
+
+    .w {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 7;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      padding-block: 16px;
+      pointer-events: none;
+    }
+
+    header > * { pointer-events: auto; }
+    #logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: transform .8s;
+    }
+    header a:hover #logo { transform: rotate(120deg); }
+
+    #nav { justify-self: start; position: relative; }
+    #m {
+      background: #0c0405b3;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: inherit;
+      font: 700 12px 'JBM Nerd', Manrope, sans-serif;
+      letter-spacing: .14em;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    #menu {
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0c0405e6;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: .25s ease;
+    }
+    #nav:hover #menu, #nav:focus-within #menu, #nav.open #menu {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    #menu a {
+      font: 800 28px/1.25 'Big Shoulders Display', Impact, sans-serif;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+    #menu a:hover { color: var(--glow); padding-left: 10px; }
+
+    #vol {
+      position: fixed;
+      z-index: 8;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      background: #0c0405b3;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 4px 8px;
+      transition: .25s;
+    }
+    #snd {
+      background: none;
+      border: 0;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px;
+      line-height: 0;
+      cursor: pointer;
+    }
+    #level {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 0;
+      opacity: 0;
+      margin: 0;
+      height: 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #fff var(--p, 100%), #ffffff33 var(--p, 100%));
+      transition: .25s;
+    }
+    #level::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 4px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--glow);
+    }
+    #level::-moz-range-thumb {
+      width: 4px;
+      height: 12px;
+      border: 0;
+      border-radius: 2px;
+      background: var(--glow);
+    }
+    #vol:hover, #vol:focus-within { background: #140608f2; border-color: var(--glow); }
+    #vol:hover #level, #vol:focus-within #level {
+      width: 110px;
+      opacity: 1;
+      margin: 0 8px 0 4px;
+    }
+
+    main.w {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      padding: 96px 48px 44px 16px;
+      scroll-behavior: smooth;
+      transition: transform .45s cubic-bezier(.4, 0, .2, 1), visibility .45s;
+    }
+    .page::-webkit-scrollbar { display: none; }
+    .page > * { flex-shrink: 0; }
+
+    h1, h2, h3, .big {
+      font-family: 'Big Shoulders Display', Impact, sans-serif;
+      text-transform: uppercase;
+      line-height: .95;
+      margin: 0;
+    }
+    h2 { font-size: clamp(44px, 7vw, 84px); margin-bottom: 22px; }
+
+    /* New Page 1: Signal Deck */
+    .deck {
+      margin: auto 0;
+      display: grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .deck { grid-template-columns: 1fr; }
+    }
+
+    .deck-main {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+    .pill {
+      padding: 4px 10px;
+      border: 1px solid #ffffff2b;
+      border-radius: 999px;
+      background: #ffffff0a;
+    }
+    .pill.live { border-color: var(--glow); color: #fff; }
+
+    .deck h1 { font-size: clamp(68px, 13vw, 156px); letter-spacing: .02em; }
+    .subline {
+      margin: 12px 0 22px;
+      color: var(--dim);
+      font-size: clamp(14px, 1.8vw, 17px);
+      max-width: 54ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid #ffffff30;
+      background: #ffffff10;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--glow); background: #e0142c24; }
+    .btn.primary { background: var(--glow); border-color: var(--glow); color: #fff; }
+
+    .deck-side {
+      display: grid;
+      gap: 14px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+    }
+    .panel-title {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    .quote-rotator {
+      font-size: 16px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+    .quick-list {
+      display: grid;
+      gap: 8px;
+    }
+    .quick-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ffffff1a;
+      background: #ffffff07;
+      transition: border-color .2s, transform .2s;
+    }
+    .quick-item:hover { border-color: var(--glow); transform: translateX(4px); }
+
+    /* Links & Repos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #120608cc;
+      transition: transform .25s, border-color .25s;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-6px); border-color: var(--glow); }
+    .card b { font: 800 28px 'Big Shoulders Display', Impact, sans-serif; }
+    .card small { color: var(--dim); overflow-wrap: anywhere; }
+    .card img {
+      display: block;
+      max-width: 100%;
+      max-height: 140px;
+      margin-top: 10px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .emb { border-left: 4px solid #fff; }
+    .emb .media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 220px;
+      margin-top: auto;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff0d;
+    }
+    .emb .media i { font: 800 24px 'Big Shoulders Display', Impact, sans-serif; opacity: .55; }
+    .emb .media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+    }
+    .emb.inv {
+      background: linear-gradient(#000c, #0004 55%, #000c), url("tree.gif") center/cover;
+      text-shadow: 0 1px 4px #000;
+      min-height: 240px;
+    }
+    .inv em {
+      margin-top: auto;
+      text-align: center;
+      padding: 9px;
+      border-radius: 6px;
+      background: #5865f2;
+      font-style: normal;
+      font-weight: 700;
+      text-shadow: none;
+    }
+
+    /* About */
+    .md {
+      width: 100%;
+      max-width: 780px;
+      margin: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #140507e6;
+      overflow: hidden;
+    }
+    .bar {
+      display: block;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--dim);
+    }
+    #mdbody { padding: 24px; display: flow-root; }
+    #mdbody img { float: right; height: 180px; margin: 0 0 12px 16px; border-radius: 6px; }
+    #mdbody h3 { font-size: 32px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    @media (max-width: 520px) {
+      #mdbody img { float: none; display: block; margin: 0 auto 16px; }
+    }
+
+    .r { transition: opacity .7s, transform .7s; }
+    .r.off { opacity: 0; transform: translateY(32px); }
+
+    /* Dots & Visits */
+    #dots {
+      position: fixed;
+      z-index: 6;
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0;
+      width: 30px;
+      border: 1px solid #ffffff33;
+      border-radius: 20px;
+      background: #00000070;
+    }
+    #dots a { display: grid; place-items: center; width: 28px; height: 30px; transition: height .3s; }
+    #dots a::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 4px;
+      background: #ffffff66;
+      transition: .3s;
+    }
+    #dots a[aria-current] { height: 42px; }
+    #dots a[aria-current]::after { width: 4px; height: 30px; background: #fff; }
+
+    #visits {
+      position: fixed;
+      z-index: 6;
+      right: 16px;
+      bottom: 12px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      font: 700 13px 'JBM Nerd', Manrope, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 4px #000;
+    }
+
+    /* Loader */
+    #load {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: opacity .5s, visibility .5s;
+    }
+    #load.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #load img { width: 128px; height: 128px; border-radius: 50%; animation: spin 3s linear infinite; }
+    #load .track { width: 210px; height: 3px; background: #ffffff26; }
+    #bar { display: block; width: 0; height: 100%; background: var(--glow); transition: width .25s; }
+    #go {
+      background: none;
+      border: 1px solid #ffffff44;
+      border-radius: 6px;
+      color: #fff;
+      padding: 8px 16px;
+      font: 700 13px 'JBM Nerd', monospace;
+      letter-spacing: .12em;
+      cursor: pointer;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="load" role="status" aria-label="Loading">
+    <img src="logo.png" alt="Shadow loading emblem">
+    <div class="track"><i id="bar"></i></div>
+  </div>
+
+  <video id="bgv" loop playsinline preload="auto" aria-hidden="true"></video>
+  <div id="shade" aria-hidden="true"></div>
+
+  <div id="vol">
+    <button id="snd" type="button" aria-label="Turn sound off"></button>
+    <input id="level" type="range" min="0" max="100" value="100" aria-label="Volume">
+  </div>
+
+  <nav id="dots" aria-label="Pages">
+    <a href="#home" aria-label="Signal Deck"></a>
+    <a href="#links" aria-label="Links"></a>
+    <a href="#about" aria-label="About me"></a>
+  </nav>
+
+  <header class="w">
+    <div id="nav">
+      <button id="m" type="button" aria-expanded="false">☰ MENU</button>
+      <nav id="menu" aria-label="Main navigation">
+        <a href="#home">Deck</a>
+        <a href="#links">Links</a>
+        <a href="#about">About me</a>
+      </nav>
+    </div>
+    <a href="#home" aria-label="Home">
+      <img id="logo" src="logo.png" alt="Shadow logo">
+    </a>
+    <div></div>
+  </header>
+
+  <main class="w">
+    <section class="page" id="p-home">
+      <div class="deck">
+        <div class="deck-main">
+          <div class="tag-row">
+            <span class="pill live">● AUDIO STREAM ACTIVE</span>
+            <span class="pill">TERMINAL DOTS</span>
+            <span class="pill">PFPS ARCHIVE</span>
+          </div>
+          <h1>SHADOW</h1>
+          <p class="subline">
+            Night frequency, terminal experiments, and personal collections. Music keeps running smoothly while you jump between pages.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#links">Explore Links &amp; Repos →</a>
+            <a class="btn" href="#about">Read about.md</a>
+            <button class="btn" id="toggle-audio" type="button">Mute / Unmute</button>
+          </div>
+        </div>
+
+        <aside class="deck-side">
+          <div class="panel">
+            <div class="panel-title">Frequency Note</div>
+            <div class="quote-rotator" id="note-box">Music sometimes saves me from the sadness.</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Quick Jump</div>
+            <div class="quick-list">
+              <a class="quick-item" href="https://github.com/Shadowniko1" target="_blank" rel="noopener">
+                <span>GitHub (@Shadowniko1)</span>
+                <span>↗</span>
+              </a>
+              <a class="quick-item" href="https://discord.gg/htvkytAzGU" target="_blank" rel="noopener">
+                <span>Shadow Army Discord</span>
+                <span>↗</span>
+              </a>
+              <a class="quick-item" href="https://github.com/Shadowniko1/terminal-dots" target="_blank" rel="noopener">
+                <span>terminal-dots</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="p-links" hidden>
+      <h2>Links</h2>
+      <div class="grid">
+        <a class="card emb r" style="border-left-color:#a3000a" href="https://hoodri.ch/_" target="_blank" rel="noopener">
+          <small>hoodri.ch</small>
+          <b>Christmas is coming!!!</b>
+          <span>welp im shadow...</span>
+          <small>hoodri.ch/_ ↗</small>
+          <span class="media"><i>hoodri.ch</i><img src="https://img.hoodri.ch/u/shadow/embed/5641.gif" alt="" onerror="this.remove()"></span>
+        </a>
+        <a class="card emb r" style="border-left-color:#fff" href="https://github.com/Shadowniko1" target="_blank" rel="noopener">
+          <small>GitHub</small>
+          <b>Shadowniko1</b>
+          <span>Home of terminal-dots and pfps.</span>
+          <small>github.com/Shadowniko1 ↗</small>
+          <span class="media"><i>GitHub</i><img src="https://github.com/Shadowniko1.png?size=600" alt="" onerror="this.remove()"></span>
+        </a>
+        <a class="card emb inv r" style="border-left-color:#5865f2" href="https://discord.gg/htvkytAzGU" target="_blank" rel="noopener">
+          <small>Discord server</small>
+          <b>Shadow Army</b>
+          <span>All are shadows here.</span>
+          <em>Join Server ↗</em>
+        </a>
+      </div>
+
+      <h2>Repos</h2>
+      <div class="grid">
+        <a class="card r" href="https://github.com/Shadowniko1/terminal-dots" target="_blank" rel="noopener">
+          <b>terminal-dots</b>
+          <small>github.com/Shadowniko1/terminal-dots</small>
+          <span>Dot animations made in Python, in your terminal ↗</span>
+          <img src="https://opengraph.githubassets.com/1/Shadowniko1/terminal-dots" alt="" loading="lazy" onerror="this.remove()">
+        </a>
+        <a class="card r" href="https://github.com/Shadowniko1/pfps" target="_blank" rel="noopener">
+          <b>pfps</b>
+          <small>github.com/Shadowniko1/pfps</small>
+          <span>My personal collection of pfps, most are from Pinterest ↗</span>
+          <img src="https://opengraph.githubassets.com/1/Shadowniko1/pfps" alt="" loading="lazy" onerror="this.remove()">
+        </a>
+      </div>
+    </section>
+
+    <section class="page" id="p-about" hidden>
+      <div class="md r">
+        <span class="bar" id="mdbar">about.md not loaded, showing built-in copy</span>
+        <div id="mdbody">
+          <h3>Hey there, I'm shadow</h3>
+          <a href="https://github.com/Shadowniko1/pfps" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/Shadowniko1/pfps/main/storage/Snow.gif" alt="Shadow's profile GIF">
+          </a>
+          <p>
+            Just a guy with many secrets and problems.. (trying to hide that)<br>
+            music sometimes saves me from the sadness.<br><br>
+            I have a server, a bot and a pfps collection..
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="visits" title="Visits">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+    <span id="count">–</span>
+  </div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const m = document.getElementById('m');
+    const setMenu = open => {
+      nav.classList.toggle('open', open);
+      m.setAttribute('aria-expanded', String(open));
+    };
+    m.onclick = () => setMenu(!nav.classList.contains('open'));
+
+    const io = new IntersectionObserver(
+      es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)),
+      { rootMargin: '0px 0px -5% 0px' }
+    );
+    document.querySelectorAll('.r').forEach(e => io.observe(e));
+
+    const notes = [
+      'Music sometimes saves me from the sadness.',
+      'All are shadows here.',
+      'Dot animations in your terminal — Python & pure vibes.'
+    ];
+    let noteIdx = 0;
+    const noteBox = document.getElementById('note-box');
+    setInterval(() => {
+      noteIdx = (noteIdx + 1) % notes.length;
+      if (noteBox) noteBox.textContent = notes[noteIdx];
+    }, 4500);
+
+    const ids = ['home', 'links', 'about'];
+    const v = document.getElementById('bgv');
+    const snd = document.getElementById('snd');
+    const vol = document.getElementById('vol');
+    const level = document.getElementById('level');
+    const toggleAudioBtn = document.getElementById('toggle-audio');
+
+    let cur = 0;
+    let mutedPref = false;
+
+    const updateSoundUI = () => {
+      const isMuted = v.muted || mutedPref;
+      snd.setAttribute('aria-label', isMuted ? 'Turn sound on' : 'Turn sound off');
+      snd.innerHTML =
+        '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M11 5 6 9H3v6h3l5 4z"/>' +
+        '<path d="' +
+        (isMuted
+          ? 'M16 9l6 6M22 9l-6 6'
+          : 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13') +
+        '"/>' +
+        '</svg>';
+      if (toggleAudioBtn) {
+        toggleAudioBtn.textContent = isMuted ? 'Unmute Music' : 'Mute Music';
+      }
+    };
+
+    function ensureContinuousPlayback() {
+      if (!v.getAttribute('src')) return;
+      v.muted = mutedPref;
+      v.play()
+        .then(updateSoundUI)
+        .catch(() => {
+          v.muted = true;
+          v.play().catch(() => {});
+          updateSoundUI();
+        });
+    }
+
+    function showPage() {
+      const h = location.hash.slice(1);
+      const id = ids.includes(h) ? h : 'home';
+      cur = ids.indexOf(id);
+
+      document.querySelectorAll('.page').forEach(p => {
+        const k = ids.indexOf(p.id.slice(2));
+        p.hidden = false;
+        p.inert = k !== cur;
+        p.style.transform = `translateY(${(k - cur) * 100}%)`;
+        p.style.visibility = k === cur ? 'visible' : 'hidden';
+        if (k === cur) p.scrollTop = 0;
+      });
+
+      document.querySelectorAll('#dots a').forEach((d, i) => {
+        if (i === cur) d.setAttribute('aria-current', 'page');
+        else d.removeAttribute('aria-current');
+      });
+
+      setMenu(false);
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      ensureContinuousPlayback();
+    }
+
+    const flipMute = () => {
+      mutedPref = !mutedPref;
+      v.muted = mutedPref;
+      if (!mutedPref) ensureContinuousPlayback();
+      updateSoundUI();
+    };
+
+    snd.onclick = flipMute;
+    if (toggleAudioBtn) toggleAudioBtn.onclick = flipMute;
+
+    level.oninput = () => {
+      const val = Number(level.value);
+      v.volume = val / 100;
+      level.style.setProperty('--p', val + '%');
+      mutedPref = val === 0;
+      v.muted = mutedPref;
+      if (!mutedPref) ensureContinuousPlayback();
+      updateSoundUI();
+    };
+
+    ['pointerup', 'keydown'].forEach(t =>
+      addEventListener(t, e => {
+        if (!mutedPref && v.muted && !vol.contains(e.target)) {
+          ensureContinuousPlayback();
+        }
+      })
+    );
+
+    function go(d) {
+      const n = cur + d;
+      if (n < 0 || n >= ids.length) return false;
+      location.hash = ids[n];
+      return true;
+    }
+
+    const edge = d => {
+      const p = document.getElementById('p-' + ids[cur]);
+      return d > 0 ? p.scrollTop + p.clientHeight >= p.scrollHeight - 2 : p.scrollTop <= 0;
+    };
+
+    let last = 0;
+    let lock = false;
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+      const now = Date.now();
+      if (now - last > 200) lock = false;
+      last = now;
+      const d = Math.sign(e.deltaY);
+      if (lock) { e.preventDefault(); return; }
+      if (edge(d)) { e.preventDefault(); lock = go(d); }
+    }, { passive: false });
+
+    let y = 0, top0 = false, bot = false;
+    addEventListener('touchstart', e => {
+      y = e.touches[0].clientY;
+      top0 = edge(-1);
+      bot = edge(1);
+    }, { passive: true });
+    addEventListener('touchend', e => {
+      const dy = y - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 50 && (dy > 0 ? bot : top0)) go(Math.sign(dy));
+    }, { passive: true });
+
+    addEventListener('keydown', e => {
+      if (e.target === level) return;
+      const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
+      if (d && edge(d)) { e.preventDefault(); go(d); }
+    });
+
+    addEventListener('hashchange', showPage);
+    updateSoundUI();
+    showPage();
+
+    const load = document.getElementById('load');
+    const bar = document.getElementById('bar');
+    let vp = 0, rest = 0, finished = false;
+    const paint = () => { bar.style.width = (vp * 80 + rest * 20) + '%'; };
+    const useVideo = u => { v.src = u; ensureContinuousPlayback(); };
+
+    const streamFallback = () => new Promise(res => {
+      v.addEventListener('canplaythrough', res, { once: true });
+      v.addEventListener('error', res, { once: true });
+      useVideo('snow-edit.mp4');
+      v.load();
+    });
+
+    async function loadVideoAsset() {
+      try {
+        const r = await fetch('snow-edit.mp4');
+        if (!r.ok) throw new Error('fetch failed');
+        const total = Number(r.headers.get('content-length')) || 2268979;
+        const rd = r.body.getReader();
+        const parts = [];
+        let got = 0;
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          parts.push(value);
+          got += value.length;
+          vp = Math.min(got / total, 1);
+          paint();
+        }
+        useVideo(URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })));
+      } catch {
+        await streamFallback();
+      }
+      vp = 1;
+      paint();
+    }
+
+    const pageReady = Promise.all([
+      new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })),
+      document.fonts ? document.fonts.ready : Promise.resolve()
+    ]).then(() => { rest = 1; paint(); });
+
+    const enterSite = () => {
+      load.classList.add('done');
+      removeEventListener('keydown', onEnterKey);
+      load.onclick = null;
+      ensureContinuousPlayback();
+    };
+    const onEnterKey = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        enterSite();
+      }
+    };
+
+    const finishLoading = () => {
+      if (finished) return;
+      finished = true;
+      bar.style.width = '100%';
+      const b = document.createElement('button');
+      b.id = 'go';
+      b.type = 'button';
+      b.textContent = '> Welcome';
+      load.append(b);
+      b.focus();
+      load.onclick = enterSite;
+      b.onclick = enterSite;
+      addEventListener('keydown', onEnterKey);
+    };
+
+    Promise.all([loadVideoAsset(), pageReady]).then(finishLoading);
+    setTimeout(finishLoading, 12000);
+
+    let seen = -1, stuck = 0;
+    setInterval(() => {
+      if (document.hidden || (v.paused && !v.ended)) { stuck = 0; return; }
+      stuck = v.currentTime === seen ? stuck + 1 : 0;
+      seen = v.currentTime;
+      if (v.ended || stuck >= 2) {
+        stuck = 0;
+        v.currentTime = 0;
+        ensureContinuousPlayback();
+      }
+    }, 500);
+
+    (() => {
+      let seenVisit = false;
+      try { seenVisit = Boolean(sessionStorage.getItem('counted')); } catch {}
+      fetch('https://abacus.jasoncameron.dev/' + (seenVisit ? 'get' : 'hit') + '/shadowniko1-portfolio/visits')
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(d => {
+          document.getElementById('count').textContent = Number(d.value).toLocaleString('en');
+          try { sessionStorage.setItem('counted', '1'); } catch {}
+        })
+        .catch(() => {});
+    })();
+
+    fetch('about.md', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+      .then(t => {
+        const html = t
+          .replace(/\r/g, '')
+          .split(/\n\s*\n/)
+          .map(b => b.trim())
+          .filter(b => b && !/^#+$/.test(b))
+          .map(b => {
+            b = b
+              .replace(/\[(<img[^>]*>)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+              .replace(/(^|[^!])\[([^\]<]+)\]\(([^)]+)\)/g, '$1<a href="$3" target="_blank" rel="noopener">$2</a>')
+              .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+            const h = b.match(/^(#{1,6})\s+(.*)$/);
+            if (h) return '<h3>' + h[2] + '</h3>';
+            if (/^<h[1-6]/i.test(b)) return b.replace(/<(\/?)h[1-6]/gi, '<$1h3');
+            return b.startsWith('<') ? b : '<p>' + b + '</p>';
+          })
+          .join('');
+        document.getElementById('mdbody').innerHTML = html;
+        document.getElementById('mdbar').textContent = 'about.md';
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
