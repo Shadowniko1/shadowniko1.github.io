@@ -22,22 +22,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
  
 <style>
-@font-face{font-family:'Ndot';src:url('dots.ttf') format('truetype');font-display:swap}
+@font-face{
+  font-family:'Ndot';
+  src:url('dots.ttf') format('opentype'),url('dots.ttf') format('truetype');
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
  
 :root{
   --bg:#070102; --fg:#fff; --dim:#e6d6d8; --glow:#e0142c;
-  --head:'Space Grotesk',system-ui,sans-serif;
-  --dot:'Ndot','JetBrains Mono',monospace;
+  --dot:'Ndot','Space Grotesk','Manrope','JetBrains Mono',monospace;
+  --head:var(--dot);
   --ease:cubic-bezier(.22,.8,.2,1);
   --glass:rgba(14,5,8,.42); --line:rgba(255,255,255,.14);
   color-scheme:dark;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;font-family:var(--dot)}
 html,body{height:100%;overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.65 var(--dot);-webkit-font-smoothing:antialiased}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle at 70% 40%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 60%)}
 a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:-.02em}
 .w{max-width:1200px;width:100%;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lbl{font:400 11px var(--dot);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
