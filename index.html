@@ -4,20 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow</title>
-<meta name="description" content="Shadow's portfolio: a discord server, a bot and a pfps collection.">
-<meta name="theme-color" content="#f1f1f2">
+<meta name="description" content="Welcome i guess...">
+<meta name="theme-color" content="#ca214c">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shadow">
+<meta property="og:title" content="Shadow">
+<meta property="og:description" content="Welcome to my website...">
+<meta property="og:url" content="https://Shadowniko1.github.io/">
+<meta property="og:image" content="https://Shadowniko1.github.io/snow.gif">
+<meta property="og:image:type" content="image/gif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shadow">
+<meta name="twitter:description" content="Welcome i guess...">
+<meta name="twitter:image" content="https://Shadowniko1.github.io/snow.gif">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
-/*
-  Files expected next to this index.html:
-    pfp9.4.jpg   your profile picture
-    snow-edit.mp4   the background video (with sound)
-    logo.png   the logo (white on transparent)
-    favicon.png   the browser tab icon
-*/
 html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
 html.locked{overflow:hidden}
 body{margin:0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#14181c;background:#f1f1f2}
@@ -49,7 +54,6 @@ button{font-family:inherit}
 
 .prog{position:fixed;top:0;left:0;right:0;height:3px;background:#fff;mix-blend-mode:difference;transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}
 
-/* hero card */
 .hero-page{display:flex;background:#0f1114;padding:0}
 .hero-card{position:relative;overflow:hidden;box-sizing:border-box;flex:1 1 auto;min-height:640px;display:flex;flex-direction:column;background:#0f1114;color:#fff}
 .bg{position:absolute;inset:0;overflow:hidden}
@@ -64,17 +68,21 @@ button{font-family:inherit}
 .menu-btn:hover{opacity:.65}
 .bars{display:block;width:18px;height:8px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff;box-sizing:border-box;transition:transform .25s ease}
 .menu-btn[aria-expanded="true"] .bars{transform:scaleY(.2)}
-.menu-wrap{position:relative}
+.menu-wrap{position:fixed;top:22px;right:24px;z-index:41;color:#fff}
+.menu-btn{transition:opacity .35s ease}
 .menu-list{position:absolute;top:calc(100% + 14px);right:0;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;width:max-content;padding:10px 16px 12px;background:rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.28);animation:fade .25s ease}
 .menu-list::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
 .menu-list a{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.04em;line-height:1.25;transition:transform .25s ease,opacity .2s ease}
 .menu-list a:hover{transform:translateX(-8px);opacity:.8}
 .top-logo{position:fixed;top:10px;left:50%;transform:translateX(-50%);padding:12px;display:block;z-index:40;opacity:1;transition:opacity .35s ease}
-.top-logo img{width:48px;height:48px;display:block;animation:spin 2.4s linear infinite;animation-play-state:paused}
-.top-logo:hover img,.top-logo:focus-visible img{animation-play-state:running}
-/* away from the home page: hidden until hovered, and readable on light or dark pages */
+.top-logo img{width:48px;height:48px;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){
 html.off-hero .top-logo{opacity:0;mix-blend-mode:difference}
 html.off-hero .top-logo:hover,html.off-hero .top-logo:focus-visible{opacity:1}
+html.off-hero .menu-btn{opacity:0;mix-blend-mode:difference}
+html.off-hero .menu-wrap:hover .menu-btn,html.off-hero .menu-wrap:focus-within .menu-btn{opacity:1}
+html.off-hero .menu-list{background:rgba(15,17,20,.72)}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo-spin{animation:spin 40s linear infinite}
 .gate-logo{width:84px;height:84px;display:block}
@@ -100,14 +108,12 @@ html.off-hero .top-logo:hover,html.off-hero .top-logo:focus-visible{opacity:1}
 .scroll-cue{position:absolute;left:24px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:12px;padding:6px 0}
 .sound{position:absolute;right:24px;bottom:12px;background:transparent;border:0;color:#fff;font-size:12px;cursor:pointer;padding:6px 0}
 
-/* enter gate */
 .gate{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s linear 0s;z-index:5}
 .gate.gone{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
 .gate button{background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:22px;padding:40px;color:#14181c}
 .gate span{font-size:12px;line-height:1.4;text-align:center}
 .gate small{display:block;font-size:12px;color:#5a6068}
 
-/* pages 2-4 */
 .wrap{width:100%;max-width:1280px;margin:0 auto}
 h2{margin:0;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;letter-spacing:-.05em}
 .things-page{background:#f1f1f2;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,120px) clamp(20px,5vw,80px)}
@@ -146,7 +152,6 @@ h2{margin:0;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;lett
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .light a:focus-visible,.gate button:focus-visible{outline-color:#14181c}
 
-/* scroll effects (browsers with scroll-driven animations) */
 @supports (animation-timeline: view()){
 .prog{animation:prog linear both;animation-timeline:scroll(root)}
 .reveal{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}
@@ -162,12 +167,14 @@ html{scroll-snap-type:y proximity}
 .g6>*{padding-left:0 !important;margin-right:0 !important}
 .hero-in{padding:88px 24px 56px}
 .hero-nav{padding:0}
+.menu-wrap{right:16px}
 .social{display:none}
 .hero-pfp{max-width:160px}
 }
 @media (prefers-reduced-motion: reduce){
 html{scroll-behavior:auto}
-.title,.fadeA,.fadeB,.hline,.tri,.nudge,.logo-spin,.top-logo img,.prog,.reveal,.hero-card,.titleOut,.drift,.vzoom{animation:none !important}
+.top-logo img{transition:none}
+.title,.fadeA,.fadeB,.hline,.tri,.nudge,.logo-spin,.prog,.reveal,.hero-card,.titleOut,.drift,.vzoom{animation:none !important}
 .big:hover .bt{transform:none}
 }
 </style>
@@ -185,7 +192,15 @@ html.locked{overflow:auto}
 
 <a class="top-logo" id="topLogo" href="#top" aria-label="Back to top" hidden><img src="logo.png" alt=""></a>
 
-<!-- PAGE 1: HOME -->
+<div class="menu-wrap" id="menuWrap" hidden>
+<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><span class="bars" aria-hidden="true"></span><span id="menuLabel">Menu</span></button>
+<div class="menu-list" id="menuList" hidden>
+<a href="#things">Things</a>
+<a href="#about">About</a>
+<a href="#links">Links</a>
+</div>
+</div>
+
 <section id="top" class="page hero-page">
 <div class="hero-card">
 
@@ -197,14 +212,6 @@ html.locked{overflow:auto}
 <nav class="hero-nav fadeA" aria-label="Main">
 <div class="nav-row">
 <a class="brand" href="#top">Shadow</a>
-<div class="menu-wrap" id="menuWrap">
-<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><span class="bars" aria-hidden="true"></span><span id="menuLabel">Menu</span></button>
-<div class="menu-list" id="menuList" hidden>
-<a href="#things">Things</a>
-<a href="#about">About</a>
-<a href="#links">Links</a>
-</div>
-</div>
 </div>
 </nav>
 
@@ -253,7 +260,6 @@ html.locked{overflow:auto}
 </div>
 </section>
 
-<!-- PAGE 2: THINGS -->
 <section id="things" class="page light things-page">
 <div class="wrap">
 <div class="things-head reveal">
@@ -270,7 +276,6 @@ html.locked{overflow:auto}
 </div>
 </section>
 
-<!-- PAGE 3: ABOUT -->
 <section id="about" class="page about-page">
 <div class="wrap">
 <div class="about-text">
@@ -287,7 +292,6 @@ html.locked{overflow:auto}
 </div>
 </section>
 
-<!-- PAGE 4: LINKS -->
 <section id="links" class="page light links-page">
 <div class="wrap">
 <h2 class="reveal">Links</h2>
@@ -331,13 +335,23 @@ html.locked{overflow:auto}
     gate.setAttribute('aria-hidden', 'true');
     content.hidden = false;
     document.getElementById('topLogo').hidden = false;
+    document.getElementById('menuWrap').hidden = false;
     label();
     window.scrollTo(0, 0);
   }
 
   enterBtn.addEventListener('click', enter);
 
-  // mark when the home page is no longer in view
+  var topLogo = document.getElementById('topLogo');
+  var logoImg = topLogo.querySelector('img');
+  var logoAngle = 0;
+  function halfTurn() {
+    logoAngle += 180;
+    logoImg.style.transform = 'rotate(' + logoAngle + 'deg)';
+  }
+  topLogo.addEventListener('mouseenter', halfTurn);
+  topLogo.addEventListener('focus', halfTurn);
+
   var hero = document.getElementById('top');
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -368,7 +382,6 @@ html.locked{overflow:auto}
   }
 
   menuBtn.addEventListener('click', function (e) {
-    // on mouse devices hover already opens it, so only keyboard clicks toggle
     if (canHover && e.detail > 0) return;
     setMenu(menuList.hidden);
   });
@@ -379,7 +392,7 @@ html.locked{overflow:auto}
     if (e.key === 'Escape' && !menuList.hidden) { setMenu(false); menuBtn.focus(); }
   });
   document.addEventListener('click', function (e) {
-    if (!menuList.hidden && !e.target.closest('.hero-nav')) setMenu(false);
+    if (!menuList.hidden && !e.target.closest('.menu-wrap')) setMenu(false);
   });
 
   soundBtn.addEventListener('click', function () {
