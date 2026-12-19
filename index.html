@@ -6,6 +6,7 @@
 <title>Shadow</title>
 <meta name="description" content="Welcome i guess...">
 <meta name="theme-color" content="#ca214c">
+<meta name="robots" content="noai, noimageai">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shadow">
@@ -18,7 +19,6 @@
 <meta name="twitter:title" content="Shadow">
 <meta name="twitter:description" content="Welcome i guess...">
 <meta name="twitter:image" content="https://Shadowniko1.github.io/vid.gif">
-  /* 3232 /*
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta http-equiv="Content-Security-Policy" content="
@@ -35,7 +35,6 @@ script-src 'self' 'unsafe-inline';
 connect-src 'self';
 upgrade-insecure-requests;
 ">
-  /* 3232 /*
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +42,8 @@ upgrade-insecure-requests;
 <style>
 html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
 html.locked{overflow:hidden}
-body{margin:0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#14181c;background:#f1f1f2}
+body{margin:0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#14181c;background:#f1f1f2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,video{-webkit-user-drag:none;user-drag:none}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 [hidden]{display:none !important}
@@ -126,24 +126,17 @@ html.off-hero .menu-list{background:rgba(15,17,20,.72)}
 .scroll-cue{position:absolute;left:24px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:12px;padding:6px 0}
 .sound{position:absolute;right:24px;bottom:12px;background:transparent;border:0;color:#fff;font-size:12px;cursor:pointer;padding:6px 0}
 
-.gate{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s linear 0s;z-index:5}
+.gate{position:absolute;inset:0;background:#0f1114;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s linear 0s;z-index:5}
 .gate.gone{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
-.gate button{background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:22px;padding:40px;color:#14181c}
+.gate button{background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:22px;padding:40px;color:#f1f1f2}
 .gate span{font-size:12px;line-height:1.4;text-align:center}
-.gate small{display:block;font-size:12px;color:#5a6068}
+.gate small{display:block;font-size:12px;color:#a7adb4}
 
+.space-page{background:#0f1114;overflow:hidden}
+#space{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wrap{width:100%;max-width:1280px;margin:0 auto}
 h2{margin:0;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;letter-spacing:-.05em}
-.things-page{background:#f1f1f2;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,120px) clamp(20px,5vw,80px)}
-.things-page .wrap{display:flex;flex-direction:column;gap:clamp(32px,6vh,64px)}
-.things-head{display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;justify-content:space-between}
-.things-head p{margin:0;max-width:320px;font-size:14px;line-height:1.45;color:#4a5158}
 .list{display:flex;flex-direction:column}
-.row{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding:clamp(18px,3vh,32px) 12px;border-top:1px solid rgba(20,24,28,.2);transition:background .25s ease}
-.row:hover{background:#e4e5e7}
-.row .n{flex:2 1 260px;min-width:0;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.035em;line-height:1.1}
-.row .d{flex:2 1 260px;min-width:0;font-size:15px;color:#4a5158}
-.row .cta{flex:0 0 80px;font-size:15px;text-align:right}
 .endline{border-top:1px solid rgba(20,24,28,.2)}
 
 .about-page{background:#0f1114;color:#f1f1f2;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,120px) clamp(20px,5vw,80px);overflow:hidden}
@@ -168,7 +161,7 @@ h2{margin:0;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;lett
 .foot a{text-decoration:underline;text-underline-offset:4px}
 
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.light a:focus-visible,.gate button:focus-visible{outline-color:#14181c}
+.light a:focus-visible{outline-color:#14181c}
 
 @supports (animation-timeline: view()){
 .prog{animation:prog linear both;animation-timeline:scroll(root)}
@@ -222,7 +215,7 @@ html.locked{overflow:auto}
 <section id="top" class="page hero-page">
 <div class="hero-card">
 
-<div class="bg"><div class="vzoom"><video id="bgvid" src="vid.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div></div>
+<div class="bg"><div class="vzoom"><video id="bgvid" src="vid.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-hidden="true"></video></div></div>
 <div class="tint"></div>
 
 <div id="heroContent" hidden>
@@ -270,7 +263,7 @@ html.locked{overflow:auto}
 
 <div class="gate" id="gate">
 <button type="button" id="enterBtn" aria-label="Enter the site, sound plays at 50 percent">
-<img class="gate-logo logo-spin" src="logo.png" alt="" style="filter:invert(1)">
+<img class="gate-logo logo-spin" src="logo.png" alt="">
 <span>Enter<small>sound on, 50%</small></span>
 </button>
 </div>
@@ -278,20 +271,8 @@ html.locked{overflow:auto}
 </div>
 </section>
 
-<section id="things" class="page light things-page">
-<div class="wrap">
-<div class="things-head reveal">
-<h2>Things I made</h2>
-<p>A server, a bot, a pfps collection and a page on hoodri.ch.</p>
-</div>
-<div class="list">
-<a class="row reveal" href="https://discord.gg/htvkytAzGU" style="animation-range:entry 0% entry 50%"><span class="n">Discord server</span><span class="d">My server. Come hang out.</span><span class="cta">Join</span></a>
-<a class="row reveal" href="https://discord.com/oauth2/authorize?client_id=1543351764420526221" style="animation-range:entry 7% entry 57%"><span class="n">Bot</span><span class="d">My discord bot. Add it to your own server.</span><span class="cta">Add bot</span></a>
-<a class="row reveal" href="https://github.com/Shadowniko1/pfps" style="animation-range:entry 14% entry 64%"><span class="n">Pfps collection</span><span class="d">A collection of profile pictures, kept on GitHub.</span><span class="cta">Browse</span></a>
-<a class="row reveal" href="https://hoodri.ch/_" style="animation-range:entry 21% entry 71%"><span class="n">hoodri.ch</span><span class="d">My page on hoodri.ch.</span><span class="cta">Open</span></a>
-<div class="endline"></div>
-</div>
-</div>
+<section id="things" class="page space-page" role="img" aria-label="Saturn made of dots that turns toward your cursor">
+<canvas id="space" aria-hidden="true"></canvas>
 </section>
 
 <section id="about" class="page about-page">
@@ -418,6 +399,477 @@ html.locked{overflow:auto}
     if (!video.muted) video.volume = 0.5;
     label();
   });
+})();
+
+(function () {
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var ctrl = e.ctrlKey || e.metaKey;
+    var blocked =
+      e.key === 'F12' ||
+      (ctrl && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+      (ctrl && (k === 'u' || k === 's')) ||
+      (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'u' || k === 'c'));
+    if (blocked) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
+<script>
+(function () {
+  var section = document.getElementById('things');
+  var canvas = document.getElementById('space');
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var w = 0, h = 0, R = 100, dpr = 1, ds = 1;
+  var target = { x: 0, y: 0, mx: 0, my: 0, gl: 0 };
+  var cur = { x: 0, y: 0, mx: 0, my: 0, gl: 0 };
+  var pointerIn = false;
+  var running = false;
+  var last = 0;
+  var spin = 0.6;
+  var clock = 0;
+
+  var LEVELS = 6;
+  var FLAT = 0.9;
+  var RING_IN = 1.24;
+  var RING_OUT = 2.27;
+  var PLANET_COLORS = ['#a98b5e', '#bb9d6d', '#cdb283', '#dcc597', '#e8d8ae', '#f0e3c0', '#98999c'];
+  var RING_COLORS = ['#96846c', '#dec8a0', '#a0968c', '#c8bca5'];
+  var ZONE_BASE = [0.5, 1, 0.4, 0.8];
+
+  var nPlanet = 0, nRing = 0;
+  var planet, planetColor, ring, ringZone;
+  var moonPts = new Float32Array(170 * 3);
+  var stars = [];
+  var planetKeep, planetRnd;
+
+  function makeBuckets(n) {
+    var all = [];
+    for (var c = 0; c < n; c++) {
+      var row = [];
+      for (var l = 0; l < LEVELS; l++) row.push([]);
+      all.push(row);
+    }
+    return all;
+  }
+  var pb = makeBuckets(PLANET_COLORS.length);
+  var rbBack = makeBuckets(RING_COLORS.length);
+  var rbFront = makeBuckets(RING_COLORS.length);
+  var mb = makeBuckets(1);
+
+  var lx = -0.55, ly = -0.5, lz = -0.7;
+  var ll = Math.sqrt(lx * lx + ly * ly + lz * lz);
+  lx /= ll; ly /= ll; lz /= ll;
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function density(r) {
+    if (r < RING_IN || r > RING_OUT) return 0;
+    var d;
+    if (r < 1.53) d = 0.16 + 0.1 * Math.sin(r * 60);
+    else if (r < 1.95) d = 0.8 + 0.2 * Math.sin(r * 48) * Math.sin(r * 17);
+    else if (r < 2.03) d = 0.05;
+    else d = 0.5 + 0.12 * Math.sin(r * 70);
+    if (Math.abs(r - 2.215) < 0.006) d = 0.02;
+    d *= 0.55 + 0.45 * Math.sin(r * 120) * Math.sin(r * 37);
+    return clamp(d, 0, 1);
+  }
+
+  function fib(buffer, n) {
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < n; i++) {
+      var y = 1 - ((i + 0.5) / n) * 2;
+      var rr = Math.sqrt(1 - y * y);
+      var a = i * golden;
+      buffer[i * 3] = Math.cos(a) * rr;
+      buffer[i * 3 + 1] = y;
+      buffer[i * 3 + 2] = Math.sin(a) * rr;
+    }
+  }
+
+  function build() {
+    nPlanet = Math.round(clamp(R * R * 0.55, 1500, 17000));
+    nRing = Math.round(nPlanet * 1.05);
+    planet = new Float32Array(nPlanet * 3);
+    planetColor = new Uint8Array(nPlanet);
+    fib(planet, nPlanet);
+    var i;
+    for (i = 0; i < nPlanet; i++) {
+      var y = planet[i * 3 + 1];
+      var v = Math.sin(y * 15 + 0.6) * 0.45 + Math.sin(y * 34 + 2.1) * 0.25 + Math.sin(y * 6.5) * 0.3 + (Math.random() - 0.5) * 0.35;
+      var idx = Math.floor(clamp((v + 1) / 2, 0, 0.999) * 6);
+      if (Math.abs(y) > 0.86 && Math.random() < 0.6) idx = 6;
+      planetColor[i] = idx;
+    }
+
+    planetKeep = new Float32Array(nPlanet);
+    planetRnd = new Float32Array(nPlanet);
+    for (i = 0; i < nPlanet; i++) {
+      var yb = planet[i * 3 + 1];
+      var bs = Math.sin(yb * 38 + 0.4) * Math.sin(yb * 17 + 1.3);
+      planetKeep[i] = clamp(0.55 + 0.6 * bs + (Math.random() - 0.5) * 0.25, 0.18, 1);
+      planetRnd[i] = Math.random();
+    }
+
+    ring = new Float32Array(nRing * 4);
+    ringZone = new Uint8Array(nRing);
+    var n = 0;
+    while (n < nRing) {
+      var r = RING_IN + Math.random() * (RING_OUT - RING_IN);
+      if (Math.random() > density(r)) continue;
+      var ang = Math.random() * Math.PI * 2;
+      ring[n * 4] = ang;
+      ring[n * 4 + 1] = (Math.random() - 0.5) * 0.008;
+      ring[n * 4 + 2] = Math.pow(r, -1.5);
+      ring[n * 4 + 3] = r;
+      ringZone[n] = r < 1.53 ? 0 : r < 1.95 ? 1 : r < 2.03 ? 2 : 3;
+      n++;
+    }
+
+    fib(moonPts, 170);
+
+    stars.length = 0;
+    var count = Math.round((w * h) / 9000);
+    for (var s = 0; s < count; s++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        d: 0.3 + Math.random() * 0.7,
+        s: 0.5 + Math.random() * 0.9,
+        p: Math.random() * 6.28,
+        a: 0.25 + Math.random() * 0.5
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = section.clientWidth;
+    h = section.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.min(w, h) * (w < 700 ? 0.16 : 0.17);
+    ds = clamp(R / 150, 0.6, 1.3);
+    target.mx = cur.mx = w / 2;
+    target.my = cur.my = h / 2;
+    build();
+    draw();
+  }
+
+  function drawStars() {
+    ctx.fillStyle = 'rgb(235,238,248)';
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var xx = (((s.x - cur.x * 22 * s.d) % w) + w) % w;
+      var yy = (((s.y - 0) % h) + h) % h;
+      ctx.globalAlpha = s.a * (0.7 + 0.3 * Math.sin(clock * 0.0016 + s.p));
+      ctx.fillRect(xx, yy, s.s, s.s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawGrid() {
+    var gap = w < 700 ? 28 : 36;
+    var cols = Math.ceil(w / gap) + 1;
+    var rows = Math.ceil(h / gap) + 1;
+    var reach = 170;
+    var reach2 = reach * reach;
+    var glowing = cur.gl > 0.02;
+    var near = [];
+
+    ctx.fillStyle = 'rgb(241,241,242)';
+    ctx.globalAlpha = 0.1;
+    ctx.beginPath();
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var x = c * gap + gap / 2;
+        var y = r * gap + gap / 2;
+        var dx = x - cur.mx;
+        var dy = y - cur.my;
+        var d2 = dx * dx + dy * dy;
+        if (glowing && d2 < reach2) {
+          near.push(x, y, d2);
+        } else {
+          ctx.moveTo(x + 1, y);
+          ctx.arc(x, y, 1, 0, 6.2832);
+        }
+      }
+    }
+    ctx.fill();
+
+    for (var k = 0; k < near.length; k += 3) {
+      var q = 1 - Math.sqrt(near[k + 2]) / reach;
+      ctx.globalAlpha = 0.1 + 0.76 * q * cur.gl;
+      ctx.beginPath();
+      ctx.arc(near[k], near[k + 1], 1 + q * 2.2 * cur.gl, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function flush(buckets, colors, round) {
+    for (var c = 0; c < buckets.length; c++) {
+      ctx.fillStyle = colors[c];
+      for (var b = 0; b < LEVELS; b++) {
+        var list = buckets[c][b];
+        if (!list.length) continue;
+        ctx.globalAlpha = (b + 1) / LEVELS;
+        ctx.beginPath();
+        for (var i = 0; i < list.length; i += 3) {
+          var rr = list[i + 2];
+          if (round) {
+            ctx.moveTo(list[i] + rr, list[i + 1]);
+            ctx.arc(list[i], list[i + 1], rr, 0, 6.2832);
+          } else {
+            ctx.rect(list[i] - rr, list[i + 1] - rr, rr * 2, rr * 2);
+          }
+        }
+        ctx.fill();
+        list.length = 0;
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawSaturn() {
+    var cx = w / 2;
+    var cy = h / 2;
+
+    var tilt = 0.5;
+    var px = 0;
+    var py = -Math.cos(tilt);
+    var pz = -Math.sin(tilt);
+    var pl = Math.sqrt(px * px + py * py + pz * pz);
+    px /= pl; py /= pl; pz /= pl;
+
+    var xl = Math.sqrt(px * px + py * py) || 1;
+    var ax = -py / xl, ay = px / xl, az = 0;
+    var bx = ay * pz - az * py;
+    var by = az * px - ax * pz;
+    var bz = ax * py - ay * px;
+
+    var qx = cur.x * 0.5;
+    var qy = -Math.cos(tilt);
+    var qz = -Math.sin(tilt) + cur.y * 0.5;
+    var ql = Math.sqrt(qx * qx + qy * qy + qz * qz);
+    qx /= ql; qy /= ql; qz /= ql;
+    var qxl = Math.sqrt(qx * qx + qy * qy) || 1;
+    var rax = -qy / qxl, ray = qx / qxl, raz = 0;
+    var rbx = ray * qz - raz * qy;
+    var rby = raz * qx - rax * qz;
+    var rbz = rax * qy - ray * qx;
+
+    var ux = px / xl, uy = py / xl;
+    var wx = -uy, wy = ux;
+    var along = R * Math.sqrt(
+      Math.pow(ax * ux + ay * uy, 2) + Math.pow(FLAT * (px * ux + py * uy), 2) + Math.pow(bx * ux + by * uy, 2)
+    ) * 0.98;
+    var perp = R * Math.sqrt(
+      Math.pow(ax * wx + ay * wy, 2) + Math.pow(FLAT * (px * wx + py * wy), 2) + Math.pow(bx * wx + by * wy, 2)
+    ) * 0.98;
+
+    function inPlanet(sx, sy) {
+      var dx = sx - cx, dy = sy - cy;
+      var a = dx * ux + dy * uy;
+      var p = dx * wx + dy * wy;
+      return (a * a) / (along * along) + (p * p) / (perp * perp) < 1;
+    }
+
+    var F = R * 8;
+    var pa = clock * 0.0001047;
+    var cs = Math.cos(pa), sn = Math.sin(pa);
+    var i, i3, x, y, z, yy, nx, ny, nz, vx, vy, vz, sc, sx, sy, br, sh, level;
+
+    var halo = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.28);
+    halo.addColorStop(0, 'rgba(236,214,168,0.16)');
+    halo.addColorStop(1, 'rgba(236,214,168,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.28, 0, 6.2832);
+    ctx.fill();
+
+    var phi = clock * 0.00011 + 1.2;
+    var mxl = Math.cos(phi) * 3.1;
+    var mzl = Math.sin(phi) * 3.1;
+    var myl = Math.sin(phi * 0.7) * 0.06;
+    var mvx = mxl * rax + myl * qx + mzl * rbx;
+    var mvy = mxl * ray + myl * qy + mzl * rby;
+    var mvz = mxl * raz + myl * qz + mzl * rbz;
+    var msc = F / (F + mvz * R);
+    var mcx = cx + mvx * R * msc;
+    var mcy = cy + mvy * R * msc;
+    var moonBehind = mvz > 0;
+    var moonHidden = moonBehind && inPlanet(mcx, mcy);
+    var mr = R * 0.085 * msc;
+    if (!moonHidden) {
+      for (i = 0; i < 170; i++) {
+        var ox = moonPts[i * 3], oy = moonPts[i * 3 + 1], oz = moonPts[i * 3 + 2];
+        if (oz > 0) continue;
+        br = clamp(ox * lx + oy * ly + oz * lz, 0, 1);
+        level = Math.min(LEVELS - 1, Math.floor((0.08 + 0.92 * br) * LEVELS));
+        mb[0][level].push(mcx + ox * mr, mcy + oy * mr, 0.9 * ds * msc);
+      }
+    }
+
+    for (i = 0; i < nPlanet; i++) {
+      i3 = i * 3;
+      x = planet[i3] * cs + planet[i3 + 2] * sn;
+      y = planet[i3 + 1];
+      z = -planet[i3] * sn + planet[i3 + 2] * cs;
+      nx = x * ax + y * px + z * bx;
+      ny = x * ay + y * py + z * by;
+      nz = x * az + y * pz + z * bz;
+      if (nz > 0) continue;
+      vx = nx - (1 - FLAT) * y * px;
+      vy = ny - (1 - FLAT) * y * py;
+      vz = nz - (1 - FLAT) * y * pz;
+      sc = F / (F + vz * R);
+      br = nx * lx + ny * ly + nz * lz;
+      br = br > 0 ? Math.pow(br, 0.85) : 0;
+      if (planetRnd[i] > planetKeep[i] * (0.5 + 0.5 * Math.min(1, br * 1.3))) continue;
+      sh = 1;
+      var nd = qx * nx + qy * ny + qz * nz;
+      var ld = qx * lx + qy * ly + qz * lz;
+      if (br > 0 && (ld > 0.001 || ld < -0.001)) {
+        var t = -nd / ld;
+        if (t > 0) {
+          var hx = nx + t * lx;
+          var hy = ny + t * ly;
+          var hz = nz + t * lz;
+          sh = 1 - 0.85 * density(Math.sqrt(hx * hx + hy * hy + hz * hz));
+        }
+      }
+      level = Math.min(LEVELS - 1, Math.floor((0.06 + 0.94 * br * sh) * LEVELS));
+      pb[planetColor[i]][level].push(cx + vx * R * sc, cy + vy * R * sc, 1.05 * ds * sc);
+    }
+
+    var ringT = clock * 0.0002635;
+    for (i = 0; i < nRing; i++) {
+      i3 = i * 4;
+      var ra = ring[i3] + ring[i3 + 2] * ringT;
+      x = Math.cos(ra) * ring[i3 + 3];
+      y = ring[i3 + 1];
+      z = Math.sin(ra) * ring[i3 + 3];
+      vx = x * rax + y * qx + z * rbx;
+      vy = x * ray + y * qy + z * rby;
+      vz = x * raz + y * qz + z * rbz;
+      sc = F / (F + vz * R);
+      sx = cx + vx * R * sc;
+      sy = cy + vy * R * sc;
+      if (vz > 0 && inPlanet(sx, sy)) continue;
+      var bb = vx * lx + vy * ly + vz * lz;
+      var cc = x * x + y * y + z * z - 1;
+      var shadow = bb < 0 && bb * bb - cc > 0 ? 0.16 : 1;
+      var depth = 0.7 + 0.3 * clamp(0.5 - vz / 2.4, 0, 1);
+      var zone = ringZone[i];
+      level = Math.min(LEVELS - 1, Math.floor(clamp(ZONE_BASE[zone] * depth * shadow, 0.08, 1) * LEVELS));
+      (vz > 0 ? rbBack : rbFront)[zone][level].push(sx, sy, 0.75 * ds * sc);
+    }
+
+    if (moonBehind) flush(mb, ['#d6aa6e'], true);
+    flush(rbBack, RING_COLORS, false);
+    flush(pb, PLANET_COLORS, true);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.atan2(uy, ux));
+    ctx.beginPath();
+    ctx.ellipse(0, 0, along, perp, 0, 0, 6.2832);
+    ctx.strokeStyle = 'rgba(232,216,174,0.6)';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    ctx.restore();
+    flush(rbFront, RING_COLORS, false);
+    if (!moonBehind) flush(mb, ['#d6aa6e'], true);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    drawStars();
+    drawSaturn();
+  }
+
+  function frame(t) {
+    if (!running) return;
+    var dt = Math.min(48, last ? t - last : 16);
+    last = t;
+    clock += dt;
+
+    if (!pointerIn) {
+      target.x = 0;
+      target.y = 0;
+      target.gl = 0;
+    }
+
+    var k = 1 - Math.exp(-dt / 140);
+    var kf = 1 - Math.exp(-dt / 70);
+    cur.x += (target.x - cur.x) * k;
+    cur.y += (target.y - cur.y) * k;
+    cur.mx += (target.mx - cur.mx) * kf;
+    cur.my += (target.my - cur.my) * kf;
+    cur.gl += (target.gl - cur.gl) * k;
+    spin += dt * 0.00018;
+
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (reduced || running) return;
+    running = true;
+    last = 0;
+    requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    running = false;
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    var rect = section.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    target.x = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+    target.y = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+    target.mx = e.clientX - rect.left;
+    target.my = e.clientY - rect.top;
+    target.gl = 1;
+    pointerIn = true;
+    if (reduced) {
+      cur.x = target.x; cur.y = target.y;
+      cur.mx = target.mx; cur.my = target.my;
+      cur.gl = 1;
+      draw();
+    }
+  }, { passive: true });
+
+  document.documentElement.addEventListener('mouseleave', function () {
+    pointerIn = false;
+    target.gl = 0;
+    if (reduced) {
+      cur.x = 0; cur.y = 0; cur.gl = 0;
+      draw();
+    }
+  });
+
+  window.addEventListener('resize', resize);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) start(); else stop();
+    }, { threshold: 0.05 }).observe(section);
+  } else {
+    start();
+  }
+
+  resize();
 })();
 </script>
 </body>
