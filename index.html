@@ -847,9 +847,13 @@ html.locked .track{overflow:auto}
     if (!moonBehind) flush(mb, ['#d6aa6e'], true);
 
     var list = window.saturnMarks || [];
+    var dRing = ringT - (drawSaturn.lastRing === undefined ? ringT : drawSaturn.lastRing);
+    drawSaturn.lastRing = ringT;
     for (var mi = 0; mi < list.length; mi++) {
       var mk = list[mi];
-      var mang = mk.a + mk.w * ringT;
+      var hot = window.saturnHot === mk.id;
+      if (!hot) mk.ph = (mk.ph || 0) + mk.w * dRing;
+      var mang = mk.a + (mk.ph || 0);
       var gx = Math.cos(mang) * mk.r, gy = mk.y, gz = Math.sin(mang) * mk.r;
       var wx = gx * rax + gy * qx + gz * rbx;
       var wy = gx * ray + gy * qy + gz * rby;
@@ -860,7 +864,6 @@ html.locked .track{overflow:auto}
       mk.sx = mpx; mk.sy = mpy; mk.vis = false;
       if (wz > 0 && inPlanet(mpx, mpy)) continue;
       mk.vis = true;
-      var hot = window.saturnHot === mk.id;
       ctx.globalAlpha = hot ? 0.35 : 0.16;
       ctx.fillStyle = '#f3e6c4';
       ctx.beginPath();
@@ -1192,7 +1195,8 @@ window.GUESTBOOK = { url: 'https://lriubrijimtxxnwvyzae.supabase.co', key: 'sb_p
   }
 
   function headers(auth) {
-    var h = { apikey: key, Authorization: 'Bearer ' + (auth ? token : key) };
+    var h = { apikey: key };
+    if (auth) h.Authorization = 'Bearer ' + token;
     return h;
   }
 
@@ -1230,7 +1234,7 @@ window.GUESTBOOK = { url: 'https://lriubrijimtxxnwvyzae.supabase.co', key: 'sb_p
 
   function fetchMarks() {
     return fetch(url + '/rest/v1/marks?select=user_id,name,avatar,message&order=created_at.desc&limit=150', { headers: headers(false) })
-      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (r) { if (!r.ok) say('Could not load stars (' + r.status + ').'); return r.ok ? r.json() : []; })
       .then(function (d) { rows = Array.isArray(d) ? d : []; toMarks(); })
       .catch(function () {});
   }
@@ -1306,11 +1310,17 @@ window.GUESTBOOK = { url: 'https://lriubrijimtxxnwvyzae.supabase.co', key: 'sb_p
     h.Prefer = 'resolution=merge-duplicates,return=minimal';
     fetch(url + '/rest/v1/marks?on_conflict=user_id', { method: 'POST', headers: h, body: JSON.stringify({ message: msg }) })
       .then(function (r) {
-        if (!r.ok) throw new Error('save');
+        if (!r.ok) {
+          return r.text().then(function (t) {
+            var m = '';
+            try { m = JSON.parse(t).message || ''; } catch (e) {}
+            throw new Error(r.status + (m ? ' ' + m : ''));
+          });
+        }
         say('Saved. Your star is in orbit.');
         return refresh();
       })
-      .catch(function () { say('Could not save. Sign in again and retry.'); })
+      .catch(function (err) { say('Could not save (' + (err && err.message ? err.message : 'network') + ').'); })
       .then(function () { bSave.disabled = false; });
   });
 
