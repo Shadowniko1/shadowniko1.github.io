@@ -198,6 +198,12 @@ html,.track{scroll-behavior:auto}
 .title,.fadeA,.fadeB,.hline,.tri,.nudge,.logo-spin,.prog,.reveal,.hero-card,.titleOut,.drift,.vzoom{animation:none !important}
 .big:hover .bt{transform:none}
 }
+.dots{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:40}
+html.locked .dots{display:none}
+.dots button{width:20px;height:20px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;box-sizing:border-box;background:#000;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),background .35s ease}
+.dots button[aria-current="true"]::before{width:11px;height:11px;background:#fff}
+.dots button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:50%}
 </style>
 <noscript>
 <style>
@@ -319,6 +325,7 @@ html.locked .track{overflow:auto}
 </div>
 </section>
 </main>
+<nav class="dots" id="dots" aria-label="Pages"><button type="button" aria-label="Home"></button><button type="button" aria-label="Saturn"></button><button type="button" aria-label="About"></button><button type="button" aria-label="Links"></button></nav>
 
 <script>
 (function () {
@@ -896,11 +903,67 @@ html.locked .track{overflow:auto}
     return Math.round(track.scrollLeft / track.clientWidth);
   }
 
+  var dots = document.querySelectorAll('#dots button');
+  var raf = 0;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function mark() {
+    var n = index();
+    for (var d = 0; d < dots.length; d++) {
+      if (d === n) dots[d].setAttribute('aria-current', 'true');
+      else dots[d].removeAttribute('aria-current');
+    }
+  }
+
+  function ease(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function animateTo(i) {
+    cancelAnimationFrame(raf);
+    var from = track.scrollLeft;
+    var to = i * track.clientWidth;
+    if (still || from === to) { track.scrollLeft = to; return; }
+    var dur = 950;
+    var t0 = 0;
+    track.style.scrollSnapType = 'none';
+    track.style.scrollBehavior = 'auto';
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      track.scrollLeft = from + (to - from) * ease(k);
+      if (k < 1) raf = requestAnimationFrame(step);
+      else {
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+      }
+    }
+    raf = requestAnimationFrame(step);
+  }
+
   function go(step) {
     if (root.classList.contains('locked')) return;
-    var i = Math.max(0, Math.min(pages.length - 1, index() + step));
-    track.scrollTo({ left: i * track.clientWidth });
+    var cur = Math.round(track.scrollLeft / track.clientWidth);
+    animateTo(Math.max(0, Math.min(pages.length - 1, cur + step)));
   }
+
+  for (var d = 0; d < dots.length; d++) {
+    (function (n) {
+      dots[n].addEventListener('click', function () { animateTo(n); });
+    })(d);
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || root.classList.contains('locked')) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    for (var n = 0; n < pages.length; n++) {
+      if (pages[n] === t) { e.preventDefault(); animateTo(n); return; }
+    }
+  });
+
+  track.addEventListener('scroll', mark, { passive: true });
+  mark();
 
   track.addEventListener('wheel', function (e) {
     if (root.classList.contains('locked')) return;
