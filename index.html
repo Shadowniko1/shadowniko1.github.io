@@ -41,7 +41,7 @@ upgrade-insecure-requests;
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
 html,body{height:100%;overflow:hidden}
-.track{display:flex;width:100vw;height:100vh;height:100svh;overflow-x:auto;overflow-y:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior:none}
+.track{display:flex;width:100vw;height:100vh;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior:none}
 .track::-webkit-scrollbar{display:none}
 html.locked .track{overflow:hidden}
 body{margin:0;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;color:#14181c;background:#f1f1f2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -51,7 +51,7 @@ button{font-family:inherit}
 [hidden]{display:none !important}
 #heroContent{display:contents}
 
-.page{flex:0 0 100vw;width:100vw;min-height:100vh;min-height:100svh;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
+.page{flex:0 0 100vw;width:100vw;height:100vh;height:100svh;overflow-y:auto;scrollbar-width:none;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 
 @keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -144,7 +144,7 @@ html.off-hero .menu-list{background:rgba(15,17,20,.72)}
 .space-page{background:#0f1114;overflow:hidden}
 #space{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wrap{width:100%;max-width:1280px;margin:0 auto}
-h2{margin:0;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;letter-spacing:-.05em}
+h2{margin:0;font-weight:400;font-size:clamp(44px,min(8vw,9vh),128px);line-height:.95;letter-spacing:-.05em}
 .list{display:flex;flex-direction:column}
 .endline{border-top:1px solid rgba(20,24,28,.2)}
 
@@ -160,10 +160,10 @@ h2{margin:0;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.95;lett
 .about-pfp{flex:1 1 280px;min-width:0;max-width:420px}
 .about-pfp img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 
-.links-page{background:#f1f1f2;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,120px) clamp(20px,5vw,80px) 32px}
+.links-page{background:#f1f1f2;display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8vh,100px) clamp(20px,5vw,80px) 32px}
 .links-page .wrap{display:flex;flex-direction:column;gap:clamp(24px,5vh,56px)}
 .big{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:clamp(14px,2.2vh,28px) 0;border-top:1px solid rgba(20,24,28,.2)}
-.big .bt{display:block;font-size:clamp(40px,7vw,104px);letter-spacing:-.05em;line-height:1;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.big .bt{display:block;font-size:clamp(34px,min(7vw,7.5vh),104px);letter-spacing:-.05em;line-height:1;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .big:hover .bt{transform:translateX(24px)}
 .big .tag{font-size:14px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:12px;color:#4a5158}
@@ -352,7 +352,7 @@ html.locked .track{overflow:auto}
 <a class="big reveal" href="https://hoodri.ch/_"><span class="bt">hoodri.ch</span><span class="tag">Open</span></a>
 <a class="big reveal" href="https://discord.com/oauth2/authorize?client_id=1543351764420526221"><span class="bt">Bot</span><span class="tag">Add to your server</span></a>
 <a class="big reveal" href="https://github.com/Shadowniko1"><span class="bt">GitHub</span><span class="tag">Shadowniko1</span></a>
-<a class="big reveal" href="https://Shadowniko1.is-cool.dev"><span class="bt">Website/portfolio</span><span class="tag">Website</span></a>
+<a class="big reveal" href="https://Shadowniko1.is-cool.dev/pfps"><span class="bt">Pfps</span><span class="tag">Collection</span></a>
 <div class="endline"></div>
 </div>
 <div class="foot">
@@ -1072,8 +1072,8 @@ html.locked .track{overflow:auto}
   track.addEventListener('wheel', function (e) {
     if (root.classList.contains('locked')) return;
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    var tall = track.scrollHeight > track.clientHeight + 2;
-    if (tall && ((e.deltaY > 0 && track.scrollTop + track.clientHeight < track.scrollHeight - 1) || (e.deltaY < 0 && track.scrollTop > 0))) return;
+    var pg = e.target.closest && e.target.closest('.page');
+    if (pg && pg.scrollHeight > pg.clientHeight + 2 && ((e.deltaY > 0 && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 1) || (e.deltaY < 0 && pg.scrollTop > 0))) return;
     e.preventDefault();
     var now = Date.now();
     if (now - last >= 250) armed = true;
@@ -1370,5 +1370,29 @@ window.GUESTBOOK = { url: 'https://lriubrijimtxxnwvyzae.supabase.co', key: 'sb_p
   fetchMe().then(function () { return fetchMarks(); }).then(render);
 })();
 </script>
+<script>
+(function () {
+  var video = document.getElementById('bgvid');
+  var hero = document.getElementById('top');
+  var btn = document.getElementById('soundBtn');
+  if (!video || !hero || !btn || !('IntersectionObserver' in window)) return;
+  var auto = false;
+  var user = false;
+  function say() { btn.textContent = video.muted ? 'Sound off' : 'Sound on, 50%'; }
+  btn.addEventListener('click', function () { user = video.muted; auto = false; });
+  new IntersectionObserver(function (entries) {
+    if (document.documentElement.classList.contains('locked')) return;
+    if (entries[0].isIntersecting) {
+      if (auto && !user) { video.muted = false; video.volume = 0.5; say(); }
+      auto = false;
+    } else if (!video.muted) {
+      video.muted = true; auto = true; say();
+    }
+  }, { threshold: 0.5 }).observe(hero);
+})();
+</script>
+<script src="gsap.min.js"></script>
+<script src="SplitText.min.js"></script>
+<script src="gsap-fx.js"></script>
 </body>
 </html>
