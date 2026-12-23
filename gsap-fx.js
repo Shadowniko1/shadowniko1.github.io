@@ -24,7 +24,7 @@
     enterBtn.addEventListener('click', function () {
       if (!titleSplit) return;
       title.style.animation = 'none';
-      gsap.to(titleSplit.chars, { yPercent: 0, duration: 1.1, stagger: 0.07, ease: 'power4.out', delay: 0.35 });
+      gsap.to(titleSplit.chars, { yPercent: 0, duration: 1.1, stagger: 0.07, ease: 'power4.out', delay: 3.2 });
     });
   }
 
