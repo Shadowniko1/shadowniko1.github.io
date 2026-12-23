@@ -138,7 +138,6 @@ html.off-hero .menu-list{background:rgba(15,17,20,.72)}
 .gate{position:absolute;inset:0;background:#0f1114;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s linear 0s;z-index:5}
 .gate.gone{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
 .gate button{background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:22px;padding:40px;color:#f1f1f2}
-.gate span{font-size:12px;line-height:1.4;text-align:center}
 .gate small{display:block;font-size:12px;color:#a7adb4}
 
 .space-page{background:#0f1114;overflow:hidden}
@@ -249,6 +248,40 @@ html.off-hero .top-logo{opacity:0;pointer-events:none}
 .hero-title-row{align-items:flex-start}
 .hero-pfp{margin-top:6px}
 }
+
+.gate{background:#08090b;overflow:hidden}
+.wood{position:absolute;inset:0;background:#000;transition:transform 2.4s cubic-bezier(.5,0,.2,1)}
+.gate.zoom .wood{transform:scale(1.5)}
+.gate .bk-btn{position:absolute;left:50%;top:48%;width:0;height:0;padding:0;margin:0;display:block;perspective:2200px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bk{--w:clamp(250px,min(34vw,60vh*1.43),470px);--h:calc(var(--w)*.7);position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.6,0,.25,1);display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.7))}
+.bk-page,.bk-cover,.bk-front,.bk-back{position:absolute;inset:0;display:block}
+.bk-page{background:linear-gradient(90deg,#0b0c0f,#16191d 12%,#14171b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.bk-cover{transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.6,0,.25,1)}
+.bk-front,.bk-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk-front{background:radial-gradient(ellipse at 40% 35%,#1d1d1d,#0a0a0a 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w)*.03);box-shadow:inset 0 0 0 1px #000,inset 2px 0 4px rgba(255,255,255,.07)}
+.bk-frame{position:absolute;inset:calc(var(--w)*.035);border:1px solid rgba(255,255,255,.38)}
+.bk-logo{width:calc(var(--w)*.075);height:calc(var(--w)*.075);display:block;filter:grayscale(1)}
+.bk-name{font-family:'Newsreader',Georgia,serif;font-size:calc(var(--w)*.085);letter-spacing:.2em;padding-left:.2em;background:linear-gradient(180deg,#ffffff,#bdbdbd 60%,#7a7a7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-sub{font-size:calc(var(--w)*.022);letter-spacing:.3em;color:#9a9a9a}
+.bk-foot{position:absolute;bottom:calc(var(--w)*.07);font-size:calc(var(--w)*.016);letter-spacing:.4em;color:#6a6a6a}
+.bk-back{transform:rotateY(180deg);background:linear-gradient(270deg,#0b0c0f,#16191d 12%,#14171b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.bk-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w)*.025);text-align:center}
+.bk-in b{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:calc(var(--w)*.14);letter-spacing:-.03em;color:#f1f1f2;line-height:1}
+.bk-in em{font-family:'Newsreader',Georgia,serif;font-size:calc(var(--w)*.04);color:#a8a8a8}
+.bk-in img{width:calc(var(--w)*.1);height:calc(var(--w)*.1)}
+.bk-rule{display:block;width:calc(var(--w)*.2);height:1px;background:rgba(255,255,255,.45)}
+.bk-btn:hover .bk{transform:rotate(-1.2deg) scale(1.025)}
+.bk-btn:hover .bk-cover{transform:rotateY(-9deg)}
+.bk-hint{position:absolute;left:0;right:0;bottom:calc(8vh + 8px);margin:0;text-align:center;font-size:13px;letter-spacing:.04em;color:#cfcfcf;transition:opacity .5s ease}
+.bk-hint small{display:block;margin-top:6px;font-size:12px;color:#777}
+.gate.opening .bk-hint{opacity:0}
+.gate.opening .bk-cover{transform:rotateY(-180deg)}
+.gate.opening .bk-btn:hover .bk-cover{transform:rotateY(-180deg)}
+.gate .bk-btn:focus-visible{outline:none}
+.gate .bk-btn:focus-visible .bk{outline:2px solid #fff;outline-offset:8px}
+.gate.opening{cursor:default}
+@media (max-width:860px){.bk{--w:min(78vw,60vh*1.43)}}
+#snow{transition:opacity 1.2s ease}html.locked #snow{opacity:0}
 </style>
 <noscript>
 <style>
@@ -325,10 +358,17 @@ html.locked .track{overflow:auto}
 </div>
 
 <div class="gate" id="gate">
-<button type="button" id="enterBtn" aria-label="Enter the site, sound plays at 50 percent">
-<img class="gate-logo logo-spin" src="logo.png" alt="">
-<span>Enter<small>sound on, 50%</small></span>
+<div class="wood" aria-hidden="true"></div>
+<button type="button" id="enterBtn" class="bk-btn" aria-label="Open the catalogue and enter the site, sound plays at 50 percent">
+<span class="bk" id="bk">
+<span class="bk-page"><span class="bk-in"><i class="bk-rule"></i><b>Shadow</b><em>niko1</em><i class="bk-rule"></i></span></span>
+<span class="bk-cover">
+<span class="bk-front"><span class="bk-frame"></span><img class="bk-logo" src="logo.png" alt=""><span class="bk-name">SHADOW</span><span class="bk-sub">niko1 &nbsp;&middot;&nbsp; 2025</span><span class="bk-foot">PORTFOLIO</span></span>
+<span class="bk-back"><span class="bk-in"><img src="logo.png" alt=""><em>Welcome, i guess...</em></span></span>
+</span>
+</span>
 </button>
+<p class="bk-hint" id="bkHint">Click the book to open it<small>sound on, 50%</small></p>
 </div>
 
 </div>
@@ -488,6 +528,7 @@ html.locked .track{overflow:auto}
     soundBtn.textContent = video.muted ? 'Sound off' : 'Sound on, 50%';
   }
 
+  var D = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : 2900;
   function enter() {
     try {
       video.currentTime = 0;
@@ -496,14 +537,29 @@ html.locked .track{overflow:auto}
       var p = video.play();
       if (p && p.catch) p.catch(function () { video.muted = true; label(); });
     } catch (e) {}
-    root.classList.remove('locked');
-    gate.classList.add('gone');
-    gate.setAttribute('aria-hidden', 'true');
-    content.hidden = false;
-    document.getElementById('topLogo').hidden = false;
-    document.getElementById('menuWrap').hidden = false;
-    label();
-    document.getElementById('track').scrollTo(0, 0);
+    var bk = document.getElementById('bk');
+    if (D) {
+      var w = bk.offsetWidth, h = bk.offsetHeight;
+      var S = Math.max(window.innerWidth / w, window.innerHeight / h) * 1.04;
+      gate.classList.add('opening');
+      bk.style.transform = 'translateX(' + (w / 2) + 'px)';
+      setTimeout(function () {
+        gate.classList.add('zoom');
+        bk.style.transition = 'transform 1.4s cubic-bezier(.55,0,.2,1)';
+        bk.style.transform = 'translateX(0) scale(' + S + ')';
+      }, 1650);
+    }
+    setTimeout(function () {
+      root.classList.remove('locked');
+      gate.classList.add('gone');
+      gate.setAttribute('aria-hidden', 'true');
+      content.hidden = false;
+      document.getElementById('topLogo').hidden = false;
+      document.getElementById('menuWrap').hidden = false;
+      label();
+      document.getElementById('track').scrollTo(0, 0);
+    }, D);
+    enterBtn.disabled = true;
   }
 
   enterBtn.addEventListener('click', enter);
