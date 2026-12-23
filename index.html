@@ -242,6 +242,13 @@ h2{font-style:italic;letter-spacing:-.025em}
 .menu-list a{letter-spacing:-.02em}
 .num-note{font-style:italic;font-size:clamp(20px,2vw,28px);line-height:1.25;max-width:30ch}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+@media (max-width:860px){
+html.off-hero .top-logo{opacity:0;pointer-events:none}
+.hero-nav{display:none}
+.hero-in{padding-top:96px}
+.hero-title-row{align-items:flex-start}
+.hero-pfp{margin-top:6px}
+}
 </style>
 <noscript>
 <style>
@@ -260,6 +267,7 @@ html.locked .track{overflow:auto}
 <div class="menu-wrap" id="menuWrap" hidden>
 <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><span class="bars" aria-hidden="true"></span><span id="menuLabel">Menu</span></button>
 <div class="menu-list" id="menuList" hidden>
+<a href="#home">Home</a>
 <a href="#saturn">Saturn</a>
 <a href="#numbers">Numbers</a>
 <a href="#links">Links</a>
@@ -383,7 +391,7 @@ html.locked .track{overflow:auto}
   var ctx = cv.getContext('2d');
   var track = document.getElementById('track');
   var w = 0, h = 0, dpr = 1, flakes = [], last = 0, t = 0, run = true;
-  var STEP = 6, CAP = 16, RATE = 6, cols = 0, pile = new Float32Array(0);
+  var STEP = 6, CAP = 16, RATE = 28, cols = 0, pile = new Float32Array(0);
 
   function make(first) {
     var z = Math.random();
@@ -391,7 +399,7 @@ html.locked .track{overflow:auto}
       x: Math.random() * w,
       y: first ? Math.random() * h : -10,
       r: 0.8 + z * z * 2.6,
-      v: 16 + z * 52,
+      v: 22 + z * 70,
       s: 0.4 + Math.random() * 1.2,
       p: Math.random() * 6.28,
       a: 0.35 + z * 0.55
@@ -407,7 +415,7 @@ html.locked .track{overflow:auto}
     flakes.length = 0;
     cols = Math.ceil(w / STEP) + 1;
     pile = new Float32Array(cols);
-    for (var q = 0; q < cols; q++) pile[q] = 1.5;
+    for (var q = 0; q < cols; q++) pile[q] = 0;
     for (var i = 0; i < n; i++) flakes.push(make(true));
   }
 
@@ -1147,9 +1155,37 @@ html.locked .track{overflow:auto}
     raf = requestAnimationFrame(step);
   }
 
+  var SECRET = 'https://s.shadowniko1.is-cool.dev';
+  var secretT = 0;
+  var hintEl = null;
+  function secret() {
+    if (!SECRET) return;
+    var now = Date.now();
+    if (now - secretT < 3000) {
+      var veil = document.createElement('div');
+      veil.setAttribute('aria-hidden', 'true');
+      veil.style.cssText = 'position:fixed;inset:0;background:#0f1114;opacity:0;z-index:100;transition:opacity .6s ease;pointer-events:none';
+      document.body.appendChild(veil);
+      requestAnimationFrame(function () { veil.style.opacity = '1'; });
+      setTimeout(function () { location.href = SECRET; }, still ? 0 : 650);
+      return;
+    }
+    secretT = now;
+    if (!hintEl) {
+      hintEl = document.createElement('div');
+      hintEl.setAttribute('aria-hidden', 'true');
+      hintEl.textContent = 'Keep scrolling...';
+      hintEl.style.cssText = 'position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:45;font-size:13px;color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .4s ease';
+      document.body.appendChild(hintEl);
+    }
+    hintEl.style.opacity = '1';
+    setTimeout(function () { if (hintEl) hintEl.style.opacity = '0'; }, 2600);
+  }
+
   function go(step) {
     if (root.classList.contains('locked')) return;
     var cur = Math.round(track.scrollLeft / track.clientWidth);
+    if (step > 0 && cur >= pages.length - 1) { secret(); return; }
     animateTo(Math.max(0, Math.min(pages.length - 1, cur + step)));
   }
 
