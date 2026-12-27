@@ -80,8 +80,6 @@ html.off-hero .menu-btn{mix-blend-mode:difference}
 .scroll-cue{position:absolute;left:24px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:12px;padding:6px 0}
 .sound{position:absolute;right:24px;bottom:12px;background:transparent;border:0;color:#fff;font-size:12px;cursor:pointer;padding:6px 0}
 
-.space-page{background:#1d1d1d;overflow:hidden}
-#space{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wrap{width:100%;max-width:1280px;margin:0 auto}
 h2{margin:0;font-weight:400;font-size:clamp(44px,min(8vw,9vh),128px);line-height:.95;letter-spacing:-.05em}
 .list{display:flex;flex-direction:column}
@@ -139,26 +137,6 @@ html.locked .dots{display:none}
 .num-note{margin:clamp(36px,8vh,88px) 0 0;max-width:34ch;font-size:clamp(16px,1.6vw,22px);line-height:1.3;color:#808080}
 @media (max-width:760px){.stats{grid-template-columns:1fr}.stat b{font-size:clamp(64px,24vw,120px)}}
 textarea,input{-webkit-user-select:text;user-select:text}
-.mark-ui{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(56px,9vh,84px);z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:12px;max-width:calc(100vw - 32px)}
-.mark-ui[hidden],.mark-panel[hidden],.mark-tip[hidden]{display:none}
-.mark-btn{font:inherit;font-size:15px;color:#ffffff;background:rgba(29,29,29,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;cursor:pointer;transition:background .25s ease,border-color .25s ease}
-.mark-btn:hover,.mark-btn[aria-expanded="true"]{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8)}
-.mark-panel{width:min(300px,calc(100vw - 32px));box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px;color:#ffffff;background:rgba(29,29,29,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:14px}
-.mark-panel p{margin:0;font-size:14px;line-height:1.35;color:#c8ccd1}
-.mark-me{display:flex;align-items:center;gap:10px;font-size:15px}
-.mark-me img,.mark-tip img{border-radius:50%;object-fit:cover;background:#2a2e33;flex:none}
-.mark-panel textarea{font:inherit;font-size:15px;color:#ffffff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;resize:none;width:100%;box-sizing:border-box}
-.mark-panel textarea:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.mark-row{display:flex;flex-wrap:wrap;gap:8px}
-.mark-act,.mark-ghost{font:inherit;font-size:14px;border-radius:999px;padding:8px 14px;cursor:pointer}
-.mark-act{color:#1d1d1d;background:#ffffff;border:1px solid #ffffff}
-.mark-ghost{color:#ffffff;background:transparent;border:1px solid rgba(255,255,255,.35)}
-.mark-act:disabled{opacity:.5;cursor:default}
-.mark-btn:focus-visible,.mark-act:focus-visible,.mark-ghost:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.mark-tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;max-width:260px;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;color:#ffffff;font-size:14px;line-height:1.3;background:rgba(29,29,29,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:12px}
-.mark-tip b{display:block;font-weight:600;margin-bottom:2px}
-.mark-tip div{min-width:0;overflow-wrap:anywhere}
-@media (max-width:760px){.mark-ui{bottom:64px}}
 
 .title,h2,.stat b,.big .bt,.brand,.num-note{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-optical-sizing:auto}
 .title{font-weight:400;letter-spacing:-.03em;line-height:.95}
@@ -223,4 +201,4 @@ html:has(#menuList:not([hidden])) .top-logo{opacity:0;pointer-events:none}
 html:has(#menuList:not([hidden])) .menu-btn{mix-blend-mode:normal;background:#1d1d1d;border-radius:999px;padding:12px}
 @media (prefers-reduced-motion:reduce){.menu-list{animation:none}.menu-list a{transition:none}}
 /* dark menu text on the white Links page */
-html:has(#dots button:nth-child(4)[aria-current="true"]) .menu-list{color:#1d1d1d}
+html:has(#dots button:nth-child(3)[aria-current="true"]) .menu-list{color:#1d1d1d}
