@@ -32,7 +32,7 @@ media-src 'self';
 font-src 'self' https://fonts.gstatic.com;
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
 script-src 'self' 'unsafe-inline';
-connect-src 'self' https://*.supabase.co;
+connect-src 'self';
 upgrade-insecure-requests;
 ">
 <link rel="icon" type="image/png" href="logo.png">
@@ -61,9 +61,8 @@ html.locked .track{overflow:auto}
 
 <nav class="menu-list" id="menuList" aria-label="Menu" hidden>
 <a href="#home"><b aria-hidden="true">01</b><span>Home</span></a>
-<a href="#saturn"><b aria-hidden="true">02</b><span>Saturn</span></a>
-<a href="#numbers"><b aria-hidden="true">03</b><span>Numbers</span></a>
-<a href="#links"><b aria-hidden="true">04</b><span>Links</span></a>
+<a href="#numbers"><b aria-hidden="true">02</b><span>Numbers</span></a>
+<a href="#links"><b aria-hidden="true">03</b><span>Links</span></a>
 </nav>
 
 <main class="track" id="track">
@@ -108,7 +107,7 @@ html.locked .track{overflow:auto}
 <a href="https://hoodri.ch/_" aria-label="hoodri.ch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-1 1M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l1-1"/></svg></a>
 </div>
 
-<a class="scroll-cue fadeA" href="#saturn" aria-label="Scroll to the next page">
+<a class="scroll-cue fadeA" href="#numbers" aria-label="Scroll to the next page">
 <svg class="nudge" width="9" height="10" viewBox="0 0 19 22" aria-hidden="true"><polygon points="0,0 19,11 0,22" fill="#fff"/></svg>
 <span>Scroll</span>
 </a>
@@ -125,25 +124,6 @@ html.locked .track{overflow:auto}
 </button>
 </div>
 
-</div>
-</section>
-
-<section id="saturn" class="page space-page">
-<canvas id="space" role="img" aria-label="Saturn made of dots that turns toward your cursor. Each visitor who signs the guestbook is a star in orbit."></canvas>
-<div class="mark-ui" id="markUi" hidden>
-<div class="mark-panel" id="markPanel" hidden>
-<p class="mark-hint" id="markHint"></p>
-<div class="mark-me" id="markMe" hidden><img id="markAv" alt="" width="28" height="28"><span id="markName"></span></div>
-<textarea id="markText" maxlength="80" rows="2" placeholder="Say something short" hidden></textarea>
-<div class="mark-row">
-<button type="button" class="mark-act" id="markLogin" hidden>Sign in with Discord</button>
-<button type="button" class="mark-act" id="markSave" hidden>Add my star</button>
-<button type="button" class="mark-ghost" id="markDel" hidden>Remove</button>
-<button type="button" class="mark-ghost" id="markOut" hidden>Sign out</button>
-</div>
-<p class="mark-status" id="markStatus" role="status"></p>
-</div>
-<button type="button" class="mark-btn" id="markBtn" aria-expanded="false" aria-controls="markPanel">Leave your mark</button>
 </div>
 </section>
 
@@ -174,8 +154,7 @@ html.locked .track{overflow:auto}
 </div>
 </section>
 </main>
-<div class="mark-tip" id="markTip" hidden><img id="tipAv" alt="" width="28" height="28"><div><b id="tipName"></b><div id="tipMsg"></div></div></div>
-<nav class="dots" id="dots" aria-label="Pages"><button type="button" aria-label="Home"></button><button type="button" aria-label="Saturn"></button><button type="button" aria-label="Numbers"></button><button type="button" aria-label="Links"></button></nav>
+<nav class="dots" id="dots" aria-label="Pages"><button type="button" aria-label="Home"></button><button type="button" aria-label="Numbers"></button><button type="button" aria-label="Links"></button></nav>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 <script src="script.js"></script>
