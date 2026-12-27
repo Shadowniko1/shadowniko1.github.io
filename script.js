@@ -184,19 +184,9 @@
   }
 
   var menuWrap = document.getElementById('menuWrap');
-  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-
-  if (canHover) {
-    menuWrap.addEventListener('mouseenter', function () { setMenu(true); });
-    menuWrap.addEventListener('mouseleave', function () { setMenu(false); });
-  }
-
-  menuBtn.addEventListener('click', function (e) {
-    if (canHover && e.detail > 0) return;
-    setMenu(menuList.hidden);
-  });
+  menuBtn.addEventListener('click', function () { setMenu(menuList.hidden); });
   menuList.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') setMenu(false);
+    if (e.target.closest('a')) setMenu(false);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menuList.hidden) { setMenu(false); menuBtn.focus(); }
