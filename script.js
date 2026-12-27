@@ -746,7 +746,7 @@
     raf = requestAnimationFrame(step);
   }
 
-  var SECRET = 'https://s.shadowniko1.is-cool.dev';
+  var SECRET = '/s';
   var secretT = 0;
   var hintEl = null;
   function secret() {
@@ -757,6 +757,7 @@
       veil.setAttribute('aria-hidden', 'true');
       veil.style.cssText = 'position:fixed;inset:0;background:#1d1d1d;opacity:0;z-index:100;transition:opacity .6s ease;pointer-events:none';
       document.body.appendChild(veil);
+      window.addEventListener('pageshow', function () { veil.remove(); }, { once: true });
       requestAnimationFrame(function () { veil.style.opacity = '1'; });
       setTimeout(function () { location.href = SECRET; }, still ? 0 : 650);
       return;
