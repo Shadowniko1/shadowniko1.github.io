@@ -385,6 +385,23 @@
     for (var i = 0; i < nums.length; i++) nums[i].textContent = nums[i].getAttribute('data-from');
   }
 
+  /* live numbers; if a request fails, the number written in index.html stays */
+  function live(name, url, key) {
+    var b = sec.querySelector('b[data-live="' + name + '"]');
+    if (!b) return;
+    fetch(url)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d[key] !== 'number') return;
+        var shown = b.textContent === b.getAttribute('data-to');
+        b.setAttribute('data-to', d[key]);
+        if (shown) b.textContent = d[key];
+      })
+      .catch(function () {});
+  }
+  live('discord', 'https://discord.com/api/v10/invites/htvkytAzGU?with_counts=true', 'approximate_member_count');
+  live('github', 'https://api.github.com/users/Shadowniko1', 'followers');
+
   if ('IntersectionObserver' in window && !still) {
     reset();
     new IntersectionObserver(function (entries) {
