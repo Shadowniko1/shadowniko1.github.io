@@ -38,7 +38,7 @@
     last = ts; t += dt;
     var page = track ? track.scrollLeft / Math.max(1, track.clientWidth) : 0;
     var k = Math.max(0, Math.min(1, page - 1));
-    var c = Math.round(255 - 127 * k);
+    var c = 255;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = 'rgb(' + c + ',' + c + ',' + c + ')';
     for (var r = 1; r < cols - 1; r++) {
@@ -150,14 +150,17 @@
   enterBtn.addEventListener('click', enter);
 
   var topLogo = document.getElementById('topLogo');
-  var logoImg = topLogo.querySelector('img');
-  var logoAngle = 0;
-  function halfTurn() {
-    logoAngle += 90;
-    logoImg.style.transform = 'rotate(' + logoAngle + 'deg)';
+  var drawTimer = 0;
+  function redraw() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearTimeout(drawTimer);
+    topLogo.classList.remove('draw');
+    topLogo.getBoundingClientRect();
+    topLogo.classList.add('draw');
+    drawTimer = setTimeout(function () { topLogo.classList.remove('draw'); }, 2300);
   }
-  topLogo.addEventListener('mouseenter', halfTurn);
-  topLogo.addEventListener('focus', halfTurn);
+  topLogo.addEventListener('mouseenter', redraw);
+  topLogo.addEventListener('focus', redraw);
 
   var hero = document.getElementById('home');
   if ('IntersectionObserver' in window) {
@@ -245,6 +248,7 @@
   }
 
   function animateTo(i) {
+    if (window.secretRadar) window.secretRadar.off();
     cancelAnimationFrame(raf);
     var from = track.scrollLeft;
     var to = i * track.clientWidth;
@@ -275,7 +279,7 @@
     if (now - secretT < 3000) {
       var veil = document.createElement('div');
       veil.setAttribute('aria-hidden', 'true');
-      veil.style.cssText = 'position:fixed;inset:0;background:#1d1d1d;opacity:0;z-index:100;transition:opacity .6s ease;pointer-events:none';
+      veil.style.cssText = 'position:fixed;inset:0;background:#121212;opacity:0;z-index:100;transition:opacity .6s ease;pointer-events:none';
       document.body.appendChild(veil);
       window.addEventListener('pageshow', function () { veil.remove(); }, { once: true });
       requestAnimationFrame(function () { veil.style.opacity = '1'; });
@@ -296,6 +300,7 @@
 
   function go(step) {
     if (root.classList.contains('locked')) return;
+    if (window.secretRadar && window.secretRadar.scroll(step)) return;
     var cur = Math.round(track.scrollLeft / track.clientWidth);
     if (step > 0 && cur >= pages.length - 1) { secret(); return; }
     animateTo(Math.max(0, Math.min(pages.length - 1, cur + step)));
@@ -323,7 +328,7 @@
     if (root.classList.contains('locked')) return;
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     var pg = e.target.closest && e.target.closest('.page');
-    if (pg && pg.scrollHeight > pg.clientHeight + 2 && ((e.deltaY > 0 && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 1) || (e.deltaY < 0 && pg.scrollTop > 0))) return;
+    if (!root.classList.contains('trapped') && pg && pg.scrollHeight > pg.clientHeight + 2 && ((e.deltaY > 0 && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 1) || (e.deltaY < 0 && pg.scrollTop > 0))) return;
     e.preventDefault();
     var now = Date.now();
     if (now - last >= 250) armed = true;
@@ -424,4 +429,160 @@
       video.muted = true; auto = true; say();
     }
   }, { threshold: 0.5 }).observe(hero);
+})();
+
+(function () {
+  var root = document.documentElement;
+  var bar = document.getElementById('secretBar');
+  var cv = document.getElementById('radar');
+  if (!bar || !cv) return;
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TAU = Math.PI * 2, TURN = 3200;
+  var trapped = false, open = false, found = false;
+  var w = 0, h = 0, cx = 0, cy = 0, R = 0, specks = [];
+  var mx = null, my = null, raf = 0, t0 = 0, prev = 0, hit = 0;
+
+  function point(e) { mx = e.clientX; my = e.clientY; }
+  window.addEventListener('pointermove', point, { passive: true });
+  window.addEventListener('pointerdown', point, { passive: true });
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2; cy = h / 2; R = Math.min(w, h) * 0.45;
+    specks = [];
+    var blobs = [[-1.1, .82, .5, .09], [-.35, .84, .4, .07], [.25, .78, .35, .06], [2.2, .72, .5, .2], [2.6, .5, .4, .25], [1.9, .4, .6, .3]];
+    for (var b = 0; b < blobs.length; b++) {
+      for (var i = 0; i < 260; i++) {
+        var a = blobs[b][0] + (Math.random() + Math.random() - 1) * blobs[b][2];
+        var d = blobs[b][1] + (Math.random() + Math.random() - 1) * blobs[b][3];
+        specks.push({ a: (a + TAU) % TAU, d: d, s: Math.random() < .15 ? 2.4 : 1.3 });
+      }
+    }
+  }
+
+  function line(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+  function ring(r) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); }
+
+  function draw(ts) {
+    if (!open) return;
+    if (!t0) t0 = ts;
+    var sweep = ((ts - t0) / TURN * TAU) % TAU;
+    ctx.fillStyle = '#050505';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,.16)';
+    for (var x = cx % 34; x < w; x += 34) line(x, 0, x, h);
+    for (var y = cy % 34; y < h; y += 34) line(0, y, w, y);
+
+    var far = Math.sqrt(w * w + h * h) / 2;
+    if (ctx.createConicGradient) {
+      var g = ctx.createConicGradient(sweep, cx, cy);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(.76, 'rgba(255,255,255,0)');
+      g.addColorStop(.9, 'rgba(255,255,255,.16)');
+      g.addColorStop(1, 'rgba(255,255,255,.95)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+      ctx.globalAlpha = .12;
+      ctx.beginPath(); ctx.arc(cx, cy, far, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = '#fff';
+    line(cx, cy, cx + Math.cos(sweep) * far, cy + Math.sin(sweep) * far);
+
+    ctx.fillStyle = '#fff';
+    for (var i = 0; i < specks.length; i++) {
+      var p = specks[i];
+      var age = ((sweep - p.a + TAU) % TAU) / TAU;
+      ctx.globalAlpha = .08 + .85 * Math.pow(1 - age, 3);
+      ctx.fillRect(cx + Math.cos(p.a) * p.d * R, cy + Math.sin(p.a) * p.d * R, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = 'rgba(255,255,255,.75)';
+    ring(R * .32); ring(R * .64); ring(R * .96); ring(R);
+    for (var s = 0; s < 4; s++) {
+      var q = s * Math.PI / 4;
+      line(cx - Math.cos(q) * R, cy - Math.sin(q) * R, cx + Math.cos(q) * R, cy + Math.sin(q) * R);
+    }
+    for (var k = 0; k < 72; k++) {
+      var u = k * TAU / 72;
+      line(cx + Math.cos(u) * R, cy + Math.sin(u) * R, cx + Math.cos(u) * (R + 6), cy + Math.sin(u) * (R + 6));
+    }
+
+    if (mx !== null) {
+      var box = cv.getBoundingClientRect();
+      var tx = mx - box.left, ty = my - box.top;
+      var ang = (Math.atan2(ty - cy, tx - cx) + TAU) % TAU;
+      var moved = (sweep - prev + TAU) % TAU;
+      if (still || (ang - prev + TAU) % TAU <= moved) { found = true; hit = ts; }
+      if (found) target(tx, ty, ts);
+    }
+    prev = sweep;
+    raf = requestAnimationFrame(draw);
+  }
+
+  function target(x, y, ts) {
+    var fresh = Math.max(0, 1 - (ts - hit) / 700);
+    var r = 16 + fresh * 22;
+    ctx.strokeStyle = '#dd0426'; ctx.fillStyle = '#dd0426';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 5]); line(cx, cy, x, y); ctx.setLineDash([]);
+    ctx.lineWidth = 2.5;
+    for (var i = 0; i < 4; i++) {
+      var dx = i % 2 ? 1 : -1, dy = i < 2 ? -1 : 1;
+      ctx.beginPath();
+      ctx.moveTo(x + dx * r, y + dy * (r - 8));
+      ctx.lineTo(x + dx * r, y + dy * r);
+      ctx.lineTo(x + dx * (r - 8), y + dy * r);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x, y, 3 + fresh * 4, 0, TAU); ctx.fill();
+    var text = 'found you  ' + Math.round(x) + ' : ' + Math.round(y);
+    ctx.font = '13px monospace';
+    var tw = ctx.measureText(text).width;
+    var lx = x + r + 10 + tw > w ? x - r - 10 - tw : x + r + 10;
+    var ly = Math.max(18, y - r);
+    ctx.fillStyle = '#050505'; ctx.fillRect(lx - 5, ly - 13, tw + 10, 18);
+    ctx.fillStyle = '#fff'; ctx.fillText(text, lx, ly);
+  }
+
+  function show() {
+    open = true; found = false; t0 = 0; prev = 0;
+    size();
+    root.classList.add('radar-on');
+    raf = requestAnimationFrame(draw);
+  }
+
+  function off() {
+    trapped = false; open = false;
+    cancelAnimationFrame(raf);
+    root.classList.remove('trapped', 'radar-on');
+    bar.setAttribute('aria-pressed', 'false');
+  }
+
+  bar.addEventListener('click', function () {
+    if (trapped) { off(); return; }
+    trapped = true;
+    root.classList.add('trapped');
+    bar.setAttribute('aria-pressed', 'true');
+  });
+
+  window.secretRadar = {
+    off: off,
+    scroll: function (step) {
+      if (!trapped) return false;
+      if (!open) show();
+      else if (step < 0) off();
+      return true;
+    }
+  };
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && trapped) off(); });
+  window.addEventListener('resize', function () { if (open) size(); });
 })();
