@@ -32,7 +32,7 @@ media-src 'self';
 font-src 'self' https://fonts.gstatic.com;
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
 script-src 'self' 'unsafe-inline';
-connect-src 'self';
+connect-src 'self' https://discord.com https://api.github.com;
 upgrade-insecure-requests;
 ">
 <link rel="icon" type="image/png" href="logo.png">
@@ -129,8 +129,8 @@ html.locked .track{overflow:auto}
 
 <section id="numbers" class="page num-page">
 <div class="stats">
-<div class="stat reveal"><b data-from="0" data-to="76">76</b><span>members in Shadow Army</span></div>
-<div class="stat reveal"><b data-from="0" data-to="8">8</b><span>followers on GitHub</span></div>
+<div class="stat reveal"><b data-from="0" data-to="88" data-live="discord">88</b><span>members in Shadow Army</span></div>
+<div class="stat reveal"><b data-from="0" data-to="8" data-live="github">8</b><span>followers on GitHub</span></div>
 <div class="stat reveal"><b data-from="2000" data-to="2025">2025</b><span>the year I started coding</span></div>
 </div>
 <p class="num-note reveal">Just a guy that did a lot of mistakes, likes coding and ricing. Music sometimes saves me from the sadness.</p>
@@ -157,7 +157,7 @@ html.locked .track{overflow:auto}
 <nav class="dots" id="dots" aria-label="Pages"><button type="button" aria-label="Home"></button><button type="button" aria-label="Numbers"></button><button type="button" aria-label="Links"></button></nav>
 
 <canvas id="snow" aria-hidden="true"></canvas>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 <script src="gsap.min.js"></script>
 <script src="SplitText.min.js"></script>
 <script src="gsap-fx.js"></script>
