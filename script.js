@@ -101,11 +101,9 @@
   }
 
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* entrance sound */
   var clickSound = new Audio('click-sound.mp3');
   clickSound.preload = 'auto';
 
-  /* video audio fades in after the entrance sound */
   function fadeIn(wait) {
     video.volume = 0;
     setTimeout(function () {
@@ -144,7 +142,6 @@
     }, still ? 0 : 1100);
   }
 
-  /* the logo casts its shadow away from the cursor */
   gate.addEventListener('pointermove', function (e) {
     gate.style.setProperty('--sx', ((0.5 - e.clientX / window.innerWidth) * 44).toFixed(1) + 'px');
     gate.style.setProperty('--sy', ((0.42 - e.clientY / window.innerHeight) * 44).toFixed(1) + 'px');
@@ -385,7 +382,6 @@
     for (var i = 0; i < nums.length; i++) nums[i].textContent = nums[i].getAttribute('data-from');
   }
 
-  /* live numbers; if a request fails, the number written in index.html stays */
   function live(name, url, key) {
     var b = sec.querySelector('b[data-live="' + name + '"]');
     if (!b) return;
