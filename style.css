@@ -131,7 +131,7 @@ html,.track{scroll-behavior:auto}
 .dots{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:40}
 html.locked .dots{display:none}
 .dots button{width:20px;height:20px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:8px;height:8px;border-radius:50%;box-sizing:border-box;background:#000;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),background .35s ease}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;box-sizing:border-box;background:#000;border:1.5px solid #fff;box-welcome:0 0 0 1px rgba(0,0,0,.35);transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),background .35s ease}
 .dots button[aria-current="true"]::before{width:11px;height:11px;background:#fff}
 .dots button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:50%}
 .num-page{background:#121212;color:#ffffff;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,120px) clamp(20px,5vw,80px);overflow:hidden}
