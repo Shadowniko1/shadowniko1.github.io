@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shadow quotes</title>
+<title>S - a quotes froum</title>
 <meta name="robots" content="noindex, nofollow, noai">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0b0b">
@@ -74,6 +74,16 @@ blockquote.mid{font-size:clamp(28px,4.2vw,44px);line-height:1.18}
 blockquote.long{font-size:clamp(21px,2.6vw,28px);line-height:1.35;letter-spacing:0}
 article form{margin:0}
 .empty{color:#777;font:italic 28px 'Newsreader',Georgia,serif;text-align:center;padding:64px 0}
+/* dot banner and quote cards */
+main{padding-top:100px}
+.toy{position:relative;height:240px;border-radius:22px;overflow:hidden;border:1px solid #262626;margin-bottom:40px}
+#dotbg{-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 75%);mask-image:linear-gradient(90deg,transparent 5%,#000 75%)}
+.toy h1{position:absolute;left:28px;bottom:22px;font:italic 400 clamp(30px,5vw,48px)/1.15 'Newsreader',Georgia,serif;letter-spacing:-.02em;pointer-events:none;text-shadow:0 0 18px #0b0b0b,0 0 8px #0b0b0b}
+.toy small{position:absolute;right:14px;bottom:12px;font-size:11px;color:#9a9a9a;background:#0b0b0b;padding:2px 9px;border-radius:99px}
+#list{display:flex;flex-direction:column;gap:16px}
+article{border:1px solid #222;border-radius:22px;padding:32px 28px 22px;background:#111;transition:border-color .25s,translate .25s}
+article:hover{border-color:#555;translate:0 -2px}
+@media (prefers-reduced-motion:reduce){article{transition:none}}
 </style>
 </head>
 <body>
@@ -88,6 +98,7 @@ article form{margin:0}
 </header>
 
 <main>
+  <section class="toy" id="toy"><div id="dotbg" style="position:absolute;inset:0"></div><h1>say something.</h1><small>dots by <a href="https://metalforge.xyz/?ref=made-with" target="_blank" rel="noopener">MetalForge</a></small></section>
   <form id="form" hidden>
     <textarea id="text" maxlength="280" placeholder="Drop a quote..." aria-label="Your quote" required></textarea>
     <div class="row"><span><span id="count">0 / 280</span> &nbsp; <span id="used"></span></span><button type="submit" class="pill" id="post">Post quote</button></div>
@@ -116,6 +127,7 @@ article form{margin:0}
     return fetch(URL_ + path, opt);
   }
 
+  /* back from Discord */
   if (location.hash.indexOf('access_token=') > -1) {
     var q = new URLSearchParams(location.hash.slice(1));
     store('q_token', q.get('access_token'));
@@ -145,7 +157,7 @@ article form{margin:0}
       var m = u.user_metadata || {};
       me = { id: u.id, name: (m.custom_claims && m.custom_claims.global_name) || m.full_name || m.name || 'anonymous', avatar: avatar(m.avatar_url) };
       account();
-    }).catch(function () { say('Could not check your sign-in.'); });
+    }).catch(function () { say('Couldnt check your sign-in.'); });
   }
 
   function el(tag, cls, text) {
@@ -215,6 +227,7 @@ article form{margin:0}
     return a;
   }
 
+  /* limit */
   function quota() {
     if (!me) return;
     api('/rest/v1/quotes?select=id&user_id=eq.' + encodeURIComponent(me.id))
@@ -273,6 +286,7 @@ article form{margin:0}
       .then(function () { $('post').disabled = false; quota(); });
   };
 
+  /* animations */
   var fx = ['santa', 'party', 'phones', 'snow', 'sixseven'];
   var last = -1, timer = 0;
   function dress() {
@@ -295,7 +309,8 @@ article form{margin:0}
   } else {
     getMe().then(refresh);
   }
-  
+
+  /* bar hide */
   var lastY = window.scrollY;
   addEventListener('scroll', function () {
     var y = Math.max(0, window.scrollY);
@@ -307,5 +322,8 @@ article form{margin:0}
   }, { passive: true });
 })();
 </script>
+<!-- dot card by MetalForge -->
+<script>"use strict";(()=>{function rt(t,e,s){let{DEFAULTS:a,create:l}=s,n=Object.fromEntries(Object.keys(a).map(o=>[o.toLowerCase(),o]));class d extends HTMLElement{static get observedAttributes(){return Object.keys(n)}constructor(){super(),this._g=null,this._pending={}}connectedCallback(){if(this._g||this._booting)return;this._booting=!0,this.style.display||(this.style.display="block"),this.style.position||(this.style.position="relative");let c=()=>{if(this._booting=!1,!this.isConnected||this._g)return;this.clientWidth<2&&(this.style.width="360px"),this.clientHeight<2&&(this.style.aspectRatio="4 / 5");let f={};for(let y of this.getAttributeNames()){let u=n[y];u&&(f[u]=this.getAttribute(y))}Object.assign(f,this._pending),this._pending={},this._g=l(this,f,{}),this._g&&this.dispatchEvent(new CustomEvent("ready"))};document.readyState==="complete"?setTimeout(c,0):window.addEventListener("load",()=>setTimeout(c,0),{once:!0})}disconnectedCallback(){this._g&&(this._g.dispose(),this._g=null)}attributeChangedCallback(c,f,y){let u=n[c];u&&this.set({[u]:y})}set(c){this._g?this._g.set(c):Object.assign(this._pending,c)}}if(typeof customElements<"u"&&!customElements.get(t)&&customElements.define(t,d),globalThis[e]=s,typeof document<"u"&&0){let o=()=>{if(!document.querySelector(t)){let c=document.createElement(t);c.style.cssText="display:block;position:relative;width:min(92vw,72vh);margin:4vh auto",document.body.appendChild(c)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o,{once:!0}):o()}}var N=(t,e,s,a,l,n)=>({key:t,label:e,group:s,type:"color",def:a,dark:l,...n}),b=(t,e,s,a,l,n,d,o)=>({key:t,label:e,group:s,type:"float",def:a,min:l,max:n,step:d,...o});var _=(t,e,s,a,l)=>({key:t,label:e,group:s,type:"toggle",def:a,...l}),it={key:"appearance",label:"Light or dark",group:"Look",type:"select",def:"auto",options:[["auto","Follow the page"],["light","Light"],["dark","Dark"]]},St=_("background","Background","Look",!0),Dt=b("speed","Speed","Look",1,.25,2,.05),Lt=N("bg","Background","Colours","#f5f5f7","#111113",{need:"background"});function ct(t){let e={};for(let s of t)e[s.key]=s.def,s.type==="color"&&s.dark&&(e[s.key+"Dark"]=s.dark);return e}var at=t=>t.filter(e=>e.type==="color"&&e.dark).map(e=>e.key),vt=t=>Object.fromEntries(t.filter(e=>e.type==="text").map(e=>[e.key,e.max]));function xt(t){let e={};for(let s of t)e[s.key]=s,s.type==="color"&&s.dark&&(e[s.key+"Dark"]=s);return e}function wt(t){let e=vt(t);return(s,a)=>String(a??"").replace(/[\r\n\t]+/g," ").replace(/</g,"").slice(0,e[s]??20)}function dt(t){let e=xt(t),s=wt(t);return a=>{let l={};for(let n in a||{}){let d=e[n],o=a[n];if(!(!d||o==null))if(d.type==="float"){let c=Number(o);o!==""&&Number.isFinite(c)&&(l[n]=Math.min(d.max,Math.max(d.min,c)))}else d.type==="color"?/^#[0-9a-f]{6}$/i.test(String(o))&&(l[n]=String(o).toLowerCase()):d.type==="select"?d.options.some(([c])=>c===String(o))&&(l[n]=String(o)):d.type==="toggle"?l[n]=o===!0||o==="true"||o==="":d.type==="text"&&(l[n]=s(n,o))}return l}}var C=[b("density","Dots across","Dots",44,20,80,1),b("dotSize","Dot size","Dots",1,.4,1.6,.01),_("specks","Small specks","Dots",!0),b("speed","Speed","Dots",1,0,3,.05),b("fps","Frames per second","Dots",30,8,60,1),_("hand","The hand parts the dots","Hand",!0),b("handRadius","Size","Hand",.13,.03,.4,.005,{need:"hand"}),b("handTrail","Trail","Hand",.6,.05,3,.05,{unit:"s",need:"hand"}),it,_("background","Card colour","Look",!0),N("bg","Card","Colours","#f4f4f1","#0b0b0b",{need:"background"}),N("dots","Dots","Colours","#0a0a0a","#fafafa")];var G=ct(C),Mt=t=>t-Math.floor(t),A=(t,e)=>Mt(Math.sin(t*127.1+e*311.7)*43758.5453),lt=t=>t*t*(3-2*t);function ft(t,e){let s=Math.floor(t),a=Math.floor(e),l=lt(t-s),n=lt(e-a),d=A(s,a),o=A(s+1,a),c=A(s,a+1),f=A(s+1,a+1);return d+(o-d)*l+(c-d)*n+(d-o-c+f)*l*n}var Et=(t,e)=>ft(t,e)*.62+ft(t*2.1,e*2.1)*.38;function Ct(t,e,s,a,l,n){let d=A(a,l),o=Et(t*2.6+n*.16,e*s*2.6-n*.07);return Math.round(Math.max(0,o-.3)*6.2+(d-.5)*.7)}function ut(t,e,s={}){let a=dt(C),l=at(C),n=Object.assign({},G,a(e)),d=s.maxDpr??2;getComputedStyle(t).position==="static"&&(t.style.position="relative");let o=document.createElement("div");o.setAttribute("data-mf-dotcard",""),o.style.cssText=`position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate;border-radius:${s.square?"0":"4.5%/3.6%"}`,t.appendChild(o);let c=document.createElement("canvas");c.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none",o.appendChild(c);let f=c.getContext("2d"),y=!1,u={},M=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null,ht=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)").matches:!1;function pt(){let r=getComputedStyle(document.documentElement).colorScheme||"";return/^\s*dark\s*$/.test(r)?!0:/^\s*light\s*$/.test(r)?!1:!!(M&&M.matches)}function K(){let r=n.appearance;y=r==="dark"?!0:r==="light"?!1:pt();for(let i of l)u[i]=y?n[i+"Dark"]:n[i];o.style.background=n.background?u.bg:"transparent"}let E=1,R=1,O=1;function V(){let r=o.getBoundingClientRect();E=r.width||1,R=r.height||1,O=Math.min(window.devicePixelRatio||1,d);let i=Math.max(1,Math.round(E*O)),m=Math.max(1,Math.round(R*O));(c.width!==i||c.height!==m)&&(c.width=i,c.height=m)}let h=[];function Y(r,i){n.hand&&(h.push({x:r,y:i,t:k}),h.length>24&&h.shift())}let F=r=>{let i=o.getBoundingClientRect();Y(r.clientX-i.left,r.clientY-i.top)};o.addEventListener("pointermove",F),o.addEventListener("pointerdown",F);let k=0;function p(){if(!f)return;f.setTransform(O,0,0,O,0,0),f.clearRect(0,0,E,R),f.fillStyle=u.dots;let r=Math.round(n.density),i=E/r,m=Math.max(1,Math.ceil(R/i)),mt=m*i/E,B=n.dotSize,j=Math.max(i*.085*B,.55),gt=[0,0,i*.13*B,i*.24*B,i*.37*B],yt=E*n.handRadius,ot=[];for(let g of h){let P=k-g.t;P<n.handTrail&&ot.push({x:g.x,y:g.y,r:yt*(1-P/n.handTrail)})}for(;h.length&&k-h[0].t>=n.handTrail;)h.shift();let bt=k;f.beginPath();for(let g=0;g<m;g++){let P=(g+.5)/m,v=(g+.5)*i;for(let L=0;L<r;L++){let kt=(L+.5)/r,x=(L+.5)*i,T=Ct(kt,P,mt,L,g,bt);for(let w of ot){let st=Math.hypot(x-w.x,v-w.y);st<w.r&&(T=Math.min(T,Math.floor(st/w.r*4)))}if(!(T<=0))if(T===1){if(!n.specks)continue;f.moveTo(x+j,v-i*.15),f.arc(x,v-i*.15,j,0,Math.PI*2),f.moveTo(x+j,v+i*.15),f.arc(x,v+i*.15,j,0,Math.PI*2)}else{let w=gt[Math.min(4,T)];f.moveTo(x+w,v),f.arc(x,v,w,0,Math.PI*2)}}}f.fill()}let S=0,z=!1,H=!0,I=!1,X=!1,q=0,D=0;function J(r){k+=r*n.speed}function Q(r){S=requestAnimationFrame(Q);let i=Math.min(.1,Math.max(0,(r-q)/1e3));q=r,!X&&(D+=i,!(D<1/n.fps)&&(J(D),D=0,p()))}function U(){z||!H||document.hidden||I||ht||(z=!0,q=performance.now(),S=requestAnimationFrame(Q))}function W(){z=!1,S&&cancelAnimationFrame(S),S=0}let Z=new IntersectionObserver(r=>{H=r[r.length-1].isIntersecting,H?U():W()});Z.observe(o);let tt=()=>document.hidden?W():U();document.addEventListener("visibilitychange",tt);let et=new ResizeObserver(()=>{V(),p()});et.observe(o);let $=()=>{K(),p()};M&&M.addEventListener("change",$);let nt=new MutationObserver($);return nt.observe(document.documentElement,{attributes:!0,attributeFilter:["style","class","data-theme"]}),K(),V(),p(),U(),{get dark(){return y},values(){return Object.assign({},n)},set(r){Object.assign(n,a(r)),n.hand||(h.length=0),K(),p()},dispose(){I||(I=!0,W(),et.disconnect(),Z.disconnect(),nt.disconnect(),M&&M.removeEventListener("change",$),document.removeEventListener("visibilitychange",tt),o.removeEventListener("pointermove",F),o.removeEventListener("pointerdown",F),o.remove())},debug:{get pending(){return!1},freeze(r){X=!!r,p()},reset(){k=0,D=0,h.length=0,p()},step(r){let i=Math.round(r*60);for(let m=0;m<i;m++)J(1/60);p()},pointer(r,i){Y(r,i),p()},get time(){return k}}}}rt("dot-card","MFDotCard",{DEFAULTS:G,KNOBS:C,create:ut});})();</script>
+<script>MFDotCard.create(document.getElementById('dotbg'),{appearance:'dark',background:false,dots:'#ffffff',density:74,dotSize:.9,handRadius:.12,handTrail:.9},{square:true});</script>
 </body>
 </html>
