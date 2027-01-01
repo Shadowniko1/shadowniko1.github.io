@@ -8,7 +8,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a:focus-visible,button:focus-visible{outline:1px solid #fff;outline-offset:4px}
 .mono{font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 
-/* one video behind every page; it drifts as you scroll sideways */
 .bg{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#4a4648,#121212)}
 .bg video{position:absolute;top:0;left:0;width:112%;height:100%;object-fit:cover;transform:translateX(calc(var(--p,0) * -3.2%));transition:filter 1.6s cubic-bezier(.2,.7,.2,1),scale 1.8s cubic-bezier(.2,.7,.2,1)}
 .locked .bg video{filter:blur(22px) brightness(.6);scale:1.12}
@@ -40,7 +39,6 @@ h2{font-size:clamp(40px,min(6vw,9vh),84px)}
 .corner{position:absolute;bottom:34px}
 .left{left:28px}.right{right:28px}
 
-/* notes */
 .notes-row{display:flex;align-items:stretch;gap:24px;width:100%;max-width:1180px;margin-top:clamp(28px,7vh,72px);text-align:left}
 .secret-bar{flex:0 0 12px;position:relative}
 .secret-bar::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:#dd0426}
@@ -49,29 +47,24 @@ h2{font-size:clamp(40px,min(6vw,9vh),84px)}
 .notes s{display:block;color:rgba(255,255,255,.5);font-size:14px;min-height:2.8em;text-decoration-color:#dd0426}
 .notes span{display:block;margin-top:14px;font-size:clamp(20px,2vw,30px);line-height:1.15;letter-spacing:-.02em}
 
-/* numbers */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;max-width:1180px;margin-top:clamp(36px,9vh,100px)}
 .stat{border-top:1px solid rgba(255,255,255,.3);padding-top:18px;display:flex;flex-direction:column;gap:10px}
 .stat b{font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.95;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .stat span{color:rgba(255,255,255,.6)}
 
-/* links */
 .list{width:100%;max-width:860px;margin-top:clamp(16px,4vh,40px);text-align:left}
 .list a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.22);padding:clamp(9px,1.6vh,18px) 0;font-size:clamp(22px,min(3.2vw,4.4vh),40px);letter-spacing:-.025em;transition:opacity .3s}
 .list a:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
 .list small{color:rgba(255,255,255,.55)}
 .sign{margin:18px 0 0;color:rgba(255,255,255,.45)}
 
-/* rows, notes and numbers rise in every time their page opens */
 .list a,.notes li,.stat{translate:0 28px;opacity:0}
 .in .list a,.in .notes li,.in .stat{translate:0 0;opacity:1;transition:translate .9s cubic-bezier(.2,.75,.15,1),opacity .6s;transition-delay:calc(var(--i,0) * 70ms + .15s)}
 
-/* text roll on hover: the .roll box clips, its two copies move */
 .roll{display:block;position:relative;overflow:hidden;line-height:1.2;-webkit-text-fill-color:transparent}
 .roll::before,.roll::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;white-space:nowrap;-webkit-text-fill-color:currentColor;transition:translate .4s cubic-bezier(.6,0,.2,1)}
 .roll::after{top:100%}
 
-/* dock and menu, timed frame by frame from the reference */
 :root{--snap:cubic-bezier(.8,0,.2,1)}
 .dock,.menu{position:fixed;left:50%;transform:translateX(-50%);z-index:40;background:rgba(14,16,17,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .dock{bottom:calc(24px + env(safe-area-inset-bottom,0px));width:222px;height:42px;overflow:hidden;transition:width .32s var(--snap) .16s}
@@ -112,14 +105,12 @@ h2{font-size:clamp(40px,min(6vw,9vh),84px)}
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .7s .15s,visibility 0s .85s}
 .open .scrim{opacity:1;visibility:visible;transition:opacity .7s .15s}
 
-/* entrance */
 .enter{position:fixed;inset:0;z-index:50;width:100%}
 html:not(.locked) .enter,html:not(.locked) .hint{display:none}
 .hint{position:fixed;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;color:rgba(255,255,255,.65);z-index:40}
 .top,.corner{transition:opacity 1s .5s}
 .locked .cta,.locked .corner{opacity:0}
 
-/* secret radar */
 .radar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;visibility:hidden;z-index:2;transition:opacity .6s,visibility 0s .6s}
 .radar-on .radar{opacity:1;visibility:visible;transition:opacity .6s}
 .radar-on .top,.radar-on .dock{visibility:hidden}
